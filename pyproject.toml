@@ -1,0 +1,19 @@
+[project]
+name = "ohmygit-sidecar"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Paweł Białas", email = "pawelbialas@empyrean.games" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "blenderui>=0.5.1",
+]
+
+[project.scripts]
+ohmygit-sidecar = "ohmygit_sidecar:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"

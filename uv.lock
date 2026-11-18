@@ -1,0 +1,34 @@
+version = 1
+revision = 5
+requires-python = ">=3.12"
+
+[[package]]
+name = "blenderui"
+version = "0.5.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/17/5e/3c02d3d2ae53dd5f04b3bac9f23e0a2b5a6137c59ba5ab5dd556930c22a9/blenderui-0.5.1.tar.gz", hash = "sha256:dc02384a166c58fbc8ca96b4269b81d0833b8f083aa8711cfdb891aa319ac55f", size = 30210040, upload-time = "2026-11-13T06:33:44.972Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/22/7a/f82ea623f41bd8779e7843c119f54ce0c2950c61caa6821d793b457e6425/blenderui-0.5.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:0abc37b7fc73142fe08eb7157feb00ae2f025d79d6ed2b7bd20841f9d1d8e93b", size = 2663007, upload-time = "2026-11-13T06:33:24.336Z" },
+    { url = "https://files.pythonhosted.org/packages/7a/86/b28c803b68155f0bc879d0195664d3fabff3f7f8c61eb175e4e9cfeca8cc/blenderui-0.5.1-cp312-cp312-macosx_11_0_x86_64.whl", hash = "sha256:67101a1a3b270af3f8f4fd0ea4af0b9c6e0e1ad5d3665cece770ae6d9c42c8fa", size = 2800933, upload-time = "2026-11-13T06:33:25.864Z" },
+    { url = "https://files.pythonhosted.org/packages/22/80/d547ad38a6784693b2541e0b6e81fcdb72edba89fe2d06a65a4a93a6b0a4/blenderui-0.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:94407a61be06f3152a99a2c52bf94b51b0fab933fa3e254fa095117b585fd4b8", size = 2933486, upload-time = "2026-11-13T06:33:27.604Z" },
+    { url = "https://files.pythonhosted.org/packages/cd/b6/fe83d8815dfd284d6fff92480684e1a56cca009412413c032eef7540e9bd/blenderui-0.5.1-cp312-cp312-win_amd64.whl", hash = "sha256:f8536b0fe5a0e88da27deefa5dd60ba8c4c6712ca0ad1df8be3fb7f3068afcb8", size = 3275709, upload-time = "2026-11-13T06:33:29.323Z" },
+    { url = "https://files.pythonhosted.org/packages/5f/ce/105e18691258434bec91650b65f5450a861a19570311b4f52f5f822690b5/blenderui-0.5.1-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:5b86ae5efcf0167278fddcef4d125272f02de1ee0b4d9c67b574bfa2d6da4ef1", size = 2663042, upload-time = "2026-11-13T06:33:30.961Z" },
+    { url = "https://files.pythonhosted.org/packages/58/20/4eac43520bd7fe8ff23654454406ff0121ed2fcdfc5aa1c9216ed33df9f7/blenderui-0.5.1-cp313-cp313-macosx_11_0_x86_64.whl", hash = "sha256:1a965532e2e063688ffcb77fbf0885f724879020775c5c6552e5061d32a51034", size = 2800915, upload-time = "2026-11-13T06:33:32.803Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/9c/f0e800e459203d16ecf4e30b4449c209b3c099f576386bc1616a6507bab2/blenderui-0.5.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:91def37567689f57fcc45d42801b7b9672cd3689815e4c69f150ddf32a6172b0", size = 2933536, upload-time = "2026-11-13T06:33:34.672Z" },
+    { url = "https://files.pythonhosted.org/packages/19/b8/0c7bd109117417b19777d96dc0a46f2663fe7740bb5548c01899c67a1a63/blenderui-0.5.1-cp313-cp313-win_amd64.whl", hash = "sha256:468f219167049f4ff02fcc09a3cecad9f7d3bfd6bad113fdfe579416d6011509", size = 3275728, upload-time = "2026-11-13T06:33:36.283Z" },
+    { url = "https://files.pythonhosted.org/packages/3a/68/5daa00cf4fce96bfb1f3224adad86287543385d563f41c374ad4e097e48d/blenderui-0.5.1-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:633664c683faebbf8494d3e795bfddb63e449083bc78d04a7814148c76ce5f16", size = 2663056, upload-time = "2026-11-13T06:33:37.762Z" },
+    { url = "https://files.pythonhosted.org/packages/a6/54/7cbd74c9b4daaa4f84ec4af6ecb3d004ffa9716113760bcf4ecd319af303/blenderui-0.5.1-cp314-cp314-macosx_11_0_x86_64.whl", hash = "sha256:d41f30022d0240de271b2093adeddac858b674350d8d089dfa08ba88e6aa12d1", size = 2800815, upload-time = "2026-11-13T06:33:39.52Z" },
+    { url = "https://files.pythonhosted.org/packages/0b/69/4d3c6f3ffe041a1302b246c4fbca3bffcce0f096f06b86802df4d8517a62/blenderui-0.5.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:39e9eba1320d1c4f398b56c13fcbcbbee9f3be57fe7924a9eab0b9c3f1903978", size = 2933384, upload-time = "2026-11-13T06:33:41.158Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/49/84fc8716a263694d0a50128bbe7a830f82dce4911707908cf41a5ff103f7/blenderui-0.5.1-cp314-cp314-win_amd64.whl", hash = "sha256:ca2eede29c8249ba628316da27a0d06c8d8ca9b15dec11bf04e5f93918bb2fb4", size = 3361193, upload-time = "2026-11-13T06:33:43.036Z" },
+]
+
+[[package]]
+name = "ohmygit-sidecar"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "blenderui" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "blenderui", specifier = ">=0.5.1" }]
