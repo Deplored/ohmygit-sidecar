@@ -23,6 +23,7 @@ class LevelUI:
             self._congrats,
             components.Button("Continue", on_click=self._close),
         )
+        self._check_button = components.Button("Check", on_click=self._update_winning_conditions, weight=0.25)
         self.ui.add(
             components.Row(
                 self._title,
@@ -32,9 +33,7 @@ class LevelUI:
             components.Box(self._description),
             components.Row(
                 self._winning_conditions,
-                components.Button(
-                    "Refresh", on_click=self._update_winning_conditions, weight=0.25
-                ),
+                self._check_button,
             ),
             self._congrats_parent,
         )
@@ -72,6 +71,7 @@ class LevelUI:
             self._winning_conditions.children[index].visible = False
             index += 1
 
+        self._check_button.enabled = not success
         self._congrats_parent.visible = success
         if success:
             self._level.perform_actions()

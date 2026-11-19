@@ -11,7 +11,7 @@ class LevelRow:
         self._level = level
         self._title_label = components.Label("")
         self._clear_progress_button = components.Button(
-            "Restart", on_click=self._clear_progress, weight=0.5
+            "Reset", on_click=self._clear_progress, weight=0.5
         )
         self.ui = components.Row(
             components.Button(level.title, on_click=lambda: on_select(level), weight=3),
