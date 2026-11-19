@@ -21,6 +21,7 @@ class Level:
             self.title = parser.params['title']
             self.description = '\n'.join(parser.sections['description'])
             self.congrats = '\n'.join(parser.sections.get('congrats', []))
+            self.actions = "\n".join(parser.sections.get("actions", []))
             self.setup = parser.sections.get('setup', [])
             self.win = parser.sections.get('win', [])
         except KeyError:
