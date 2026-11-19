@@ -1,9 +1,12 @@
+import logging
 from collections.abc import Callable
 
 import showinfm
 from bui import components
 
 from ohmygit_sidecar import levels
+
+logger = logging.getLogger(__name__)
 
 
 class LevelUI:
@@ -13,15 +16,27 @@ class LevelUI:
         self.ui = components.Column(visible=False)
         self._title = components.Label("title", weight=3)
         self._description = components.Label("description")
-        self._congrats = components.Label("congrats", visible=False)
+        self._winning_conditions = components.Column()
+        self._congrats = components.Label("congrats")
+        self._congrats_parent = components.Box(
+            components.Label("Congratulations!"),
+            self._congrats,
+            components.Button("Continue", on_click=self._close),
+        )
         self.ui.add(
             components.Row(
                 self._title,
                 components.Button("Open folder", on_click=self._open_folder),
                 components.Button("Menu", on_click=self._close),
             ),
-            self._description,
-            self._congrats,
+            components.Box(self._description),
+            components.Row(
+                self._winning_conditions,
+                components.Button(
+                    "Refresh", on_click=self._update_winning_conditions, weight=0.25
+                ),
+            ),
+            self._congrats_parent,
         )
 
     def load(self, level: levels.Level):
@@ -29,6 +44,7 @@ class LevelUI:
         self._description.text = level.description
         self._congrats.text = level.congrats
         self._level = level
+        self._update_winning_conditions()
         self.ui.visible = True
 
     def _open_folder(self):
@@ -37,3 +53,33 @@ class LevelUI:
     def _close(self):
         self.ui.visible = False
         self._on_close(self._level)
+
+    def _update_winning_conditions(self):
+        success = True
+        index = 0
+
+        while index < len(self._level.winning_conditions):
+            checkbox = self._get_or_create_winning_condition(index)
+            condition = self._level.winning_conditions[index]
+            checkbox.label = condition.title
+            result = condition.evaluate()
+            checkbox.value = result
+            if not result:
+                success = False
+            checkbox.visible = True
+            index += 1
+        while index < len(self._winning_conditions.children):
+            self._winning_conditions.children[index].visible = False
+            index += 1
+
+        self._congrats_parent.visible = success
+        if success:
+            self._level.perform_actions()
+
+    def _get_or_create_winning_condition(self, index: int) -> components.Checkbox:
+        if index < len(self._winning_conditions.children):
+            return self._winning_conditions.children[index]
+        else:
+            checkbox = components.Checkbox("", False, enabled=False)
+            self._winning_conditions.add(checkbox)
+            return checkbox

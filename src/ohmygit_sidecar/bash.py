@@ -7,14 +7,17 @@ class Bash:
         self.cwd = str(path)
 
     def repo_exists(self) -> bool:
+        return self.evaluate("git rev-parse --is-inside-work-tree")
+
+    def init(self, instructions: list[str]):
+        self.run("git init -b main .\n" + "\n".join(instructions))
+
+    def evaluate(self, instruction: str) -> bool:
         try:
-            self._run("git rev-parse --is-inside-work-tree")
+            self.run(instruction)
             return True
         except subprocess.CalledProcessError:
             return False
 
-    def init(self, instructions: list[str]):
-        self._run("git init -b main .\n" + '\n'.join(instructions))
-
-    def _run(self, instruction: str):
+    def run(self, instruction: str):
         subprocess.run(["bash", "-c", instruction], cwd=self.cwd, check=True)
