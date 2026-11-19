@@ -1,4 +1,5 @@
 from collections.abc import Callable
+import shutil
 
 from bui import components
 
@@ -10,7 +11,7 @@ class LevelRow:
         self._level = level
         self._title_label = components.Label("")
         self._clear_progress_button = components.Button(
-            "X", on_click=self._clear_progress, weight=0.2
+            "Restart", on_click=self._clear_progress, weight=0.5
         )
         self.ui = components.Row(
             components.Button(level.title, on_click=lambda: on_select(level), weight=3),
@@ -28,7 +29,7 @@ class LevelRow:
             self._clear_progress_button.enabled = False
 
     def _clear_progress(self):
-        self._level.saves.rmdir()
+        shutil.rmtree(self._level.saves)
         self.refresh()
 
 

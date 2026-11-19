@@ -22,8 +22,8 @@ def main() -> None:
     level_ui = LevelUI(show_menu)
 
     def on_level_select(level: levels.Level):
-        level_ui.load(level)
         level.load()
+        level_ui.load(level)
         menu.visible = False
 
     for chapter in levels.chapters:
