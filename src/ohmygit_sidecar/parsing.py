@@ -28,7 +28,7 @@ class Parser:
                     parts = line.split('=')
                     self.params[parts[0].strip()] = parts[1].strip()
                 except IndexError:
-                    logger.error(f'Failed to parse param from {path}: "{line}"')
+                    logger.error('Failed to parse param from %s: "%s"', path, line)
                     raise
             else:
                 self._section_content.append(line)
