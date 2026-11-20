@@ -32,13 +32,23 @@ class ToolsUI:
             components.Row(
                 components.Popover(
                     "Add new",
+                    components.Button(
+                        "Predefined: VS Code",
+                        on_click=lambda: create("VS Code", PATH_TEMPLATE, "code"),
+                    ),
+                    components.Button(
+                        "Predefined: SourceGit",
+                        on_click=lambda: create(
+                            "SourceGit", PATH_TEMPLATE, "sourcegit"
+                        ),
+                    ),
                     components.TextField("custom", "", on_change=create_custom),
-                    components.Button("Predefined: VS Code", on_click=lambda: create("VS Code", PATH_TEMPLATE, "code")),
-                    components.Button("Predefined: SourceGit", on_click=lambda: create("SourceGit", PATH_TEMPLATE, "sourcegit"))
                 ),
                 self._save_changes_button,
             ),
-            components.Label(f"{PATH_TEMPLATE} in argument will be replaced with task's path")
+            components.Label(
+                f"{PATH_TEMPLATE} in argument will be replaced with task's path"
+            ),
         )
         self.launcher = components.Row()
         self._displays = {}
@@ -86,4 +96,4 @@ class ToolsUI:
         path = str(self._level.saves)
         spec = [tool.path, tool.argument.replace(PATH_TEMPLATE, path)]
         logger.info("Launching %s", spec)
-        subprocess.Popen(spec, cwd=path)
+        subprocess.Popen(spec, cwd=path, shell=True)
