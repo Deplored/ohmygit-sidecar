@@ -1,0 +1,29 @@
+import json
+
+from ohmygit_sidecar import consts, saves
+
+
+class Tool:
+    def __init__(self, name: str = "", argument: str ="", path: str = ""):
+        self.name = name
+        self.argument = argument
+        self.path = path
+
+    @classmethod
+    def from_entry(cls, entry):
+        tool = Tool()
+        tool.__dict__.update(entry)
+        return tool
+
+def _load_data() -> list[Tool]:
+    output = []
+    if saves.tools.exists():
+        for entry in json.loads(saves.tools.read_text(encoding=consts.ENCODING)):
+            output.append(Tool.from_entry(entry))
+    return output
+
+data = _load_data()
+
+def save():
+    saves.tools.parent.mkdir(parents=True, exist_ok=True)
+    saves.tools.write_text(json.dumps([vars(tool) for tool in data]), encoding=consts.ENCODING)

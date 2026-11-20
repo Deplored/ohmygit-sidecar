@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 
 class LevelUI:
-    def __init__(self, on_close: Callable[[levels.Level], None]):
+    def __init__(self, tools: components.Component, on_close: Callable[[levels.Level], None]):
         self._on_close = on_close
         self._level: levels.Level | None = None
         self.ui = components.Column(visible=False)
@@ -30,6 +30,7 @@ class LevelUI:
                 components.Button("Open folder", on_click=self._open_folder),
                 components.Button("Menu", on_click=self._close),
             ),
+            tools,
             components.Box(self._description),
             components.Row(
                 self._winning_conditions,

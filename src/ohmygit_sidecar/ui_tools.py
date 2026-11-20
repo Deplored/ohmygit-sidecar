@@ -1,0 +1,81 @@
+import logging
+import subprocess
+from dataclasses import dataclass
+
+from bui import components
+
+from ohmygit_sidecar import levels, tools
+
+PATH_TEMPLATE = "$FOLDER"
+
+logger = logging.getLogger(__name__)
+
+@dataclass
+class ToolDisplay:
+    editor_row: components.Row
+    launch_button: components.Button
+
+class ToolsUI:
+    def __init__(self):
+        self._save_changes_button = components.Button("Save changes", on_click=self._save, enabled=False)
+
+        def create(name):
+            tool = tools.Tool(name, "")
+            tools.data.append(tool)
+            self._mark_dirty()
+            self._add(tool)
+
+        self.editor = components.Column(
+            components.Row(
+                components.Popover("Add new", components.TextField("name", "", on_change=create)),
+                self._save_changes_button,
+            ),
+            components.Label(f"{PATH_TEMPLATE} in argument will be replaced with task's path")
+        )
+        self.launcher = components.Row()
+        self._displays = {}
+        for tool in tools.data:
+            self._add(tool)
+        self._level: levels.Level|None = None
+
+    def load(self, level: levels.Level):
+        self._level = level
+
+    def _mark_dirty(self):
+        self._save_changes_button.enabled=True
+
+    def _save(self):
+        tools.save()
+        self._save_changes_button.enabled = False
+
+    def _add(self, tool: tools.Tool):
+        def apply_path(value):
+            tool.path = value
+            self._mark_dirty()
+
+        def apply_argument(value):
+            tool.argument = value
+            self._mark_dirty()
+
+        editor_row = components.Row(
+            components.Label(tool.name),
+            components.TextField("path", tool.path, on_change=apply_path, live=True),
+            components.TextField("argument", tool.argument, on_change=apply_argument, live=True),
+            components.Button("Remove", on_click=lambda: self._remove(tool))
+        )
+        self.editor.add(editor_row)
+        launch_button = components.Button(f"Open in {tool.name}", on_click=lambda: self._launch(tool))
+        self.launcher.add(launch_button)
+        self._displays[tool] = ToolDisplay(editor_row, launch_button)
+
+    def _remove(self, tool: tools.Tool):
+        display = self._displays.pop(tool)
+        self.editor.remove(display.editor_row)
+        self.launcher.remove(display.launch_button)
+        tools.data.remove(tool)
+
+    def _launch(self, tool: tools.Tool):
+        path = str(self._level.saves)
+        spec = [tool.path, tool.argument.replace(PATH_TEMPLATE, path)]
+        logger.info("Launching %s", spec)
+        subprocess.Popen(spec, cwd=path)
