@@ -56,6 +56,7 @@ class Level:
         parser.parse(self.path)
         try:
             self.title = parser.params['title']
+            self.cards = parser.params.get('cards', "")
             self.description = '\n'.join(parser.sections['description'])
             self.congrats = '\n'.join(parser.sections.get('congrats', []))
             self.actions = "\n".join(parser.sections.get("actions", []))
@@ -73,6 +74,9 @@ class Level:
         self.saves.mkdir(parents=True, exist_ok=True)
         if not self._bash.repo_exists():
             self._bash.init(self.setup)
+
+    def run_git_init(self):
+        self._bash.init([])
 
     def perform_actions(self):
         self._bash.run(self.actions)

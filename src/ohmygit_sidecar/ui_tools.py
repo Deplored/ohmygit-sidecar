@@ -19,15 +19,23 @@ class ToolsUI:
     def __init__(self):
         self._save_changes_button = components.Button("Save changes", on_click=self._save, enabled=False)
 
-        def create(name):
-            tool = tools.Tool(name, "")
+        def create_custom(name):
+            create(name)
+
+        def create(name: str, argument: str = PATH_TEMPLATE, path: str = ""):
+            tool = tools.Tool(name, argument, path)
             tools.data.append(tool)
             self._mark_dirty()
             self._add(tool)
 
         self.editor = components.Column(
             components.Row(
-                components.Popover("Add new", components.TextField("name", "", on_change=create)),
+                components.Popover(
+                    "Add new",
+                    components.TextField("custom", "", on_change=create_custom),
+                    components.Button("Predefined: VS Code", on_click=lambda: create("VS Code", PATH_TEMPLATE, "code")),
+                    components.Button("Predefined: SourceGit", on_click=lambda: create("SourceGit", PATH_TEMPLATE, "sourcegit"))
+                ),
                 self._save_changes_button,
             ),
             components.Label(f"{PATH_TEMPLATE} in argument will be replaced with task's path")

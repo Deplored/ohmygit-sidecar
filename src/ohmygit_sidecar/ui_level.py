@@ -11,6 +11,7 @@ logger = logging.getLogger(__name__)
 
 class LevelUI:
     def __init__(self, tools: components.Component, on_close: Callable[[levels.Level], None]):
+        self._tools = tools
         self._on_close = on_close
         self._level: levels.Level | None = None
         self.ui = components.Column(visible=False)
@@ -18,24 +19,26 @@ class LevelUI:
         self._description = components.Label("description")
         self._winning_conditions = components.Column()
         self._congrats = components.Label("congrats")
+        self._git_init_button = components.Button("Run: git init", on_click=self._git_init)
         self._congrats_parent = components.Box(
             components.Label("Congratulations!"),
             self._congrats,
             components.Button("Continue", on_click=self._close),
         )
-        self._check_button = components.Button("Check", on_click=self._update_winning_conditions, weight=0.25)
+        self._check_button = components.Button("Check", on_click=self._refresh, weight=0.25)
         self.ui.add(
             components.Row(
                 self._title,
                 components.Button("Open folder", on_click=self._open_folder),
                 components.Button("Menu", on_click=self._close),
             ),
-            tools,
             components.Box(self._description),
             components.Row(
                 self._winning_conditions,
                 self._check_button,
             ),
+            tools,
+            self._git_init_button,
             self._congrats_parent,
         )
 
@@ -44,7 +47,7 @@ class LevelUI:
         self._description.text = level.description
         self._congrats.text = level.congrats
         self._level = level
-        self._update_winning_conditions()
+        self._refresh()
         self.ui.visible = True
 
     def _open_folder(self):
@@ -54,7 +57,11 @@ class LevelUI:
         self.ui.visible = False
         self._on_close(self._level)
 
-    def _update_winning_conditions(self):
+    def _git_init(self):
+        self._level.run_git_init()
+        self._refresh()
+
+    def _refresh(self):
         success = True
         index = 0
 
@@ -76,6 +83,10 @@ class LevelUI:
         self._congrats_parent.visible = success
         if success:
             self._level.perform_actions()
+
+        repo_exists = self._level.saves.joinpath('.git').exists()
+        self._tools.visible = repo_exists
+        self._git_init_button.visible = "init" in self._level.cards and not repo_exists
 
     def _get_or_create_winning_condition(self, index: int) -> components.Checkbox:
         if index < len(self._winning_conditions.children):
