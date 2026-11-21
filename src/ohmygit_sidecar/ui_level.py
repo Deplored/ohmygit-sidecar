@@ -21,6 +21,9 @@ class LevelUI:
         self.ui = components.Column(visible=False)
         self._title = components.Label("title", bold=True, weight=3)
         self._description = components.Label("description")
+        self._cli_hints = components.Label("")
+        self._cli_suggestions = components.Label("")
+        self._cli_hints_panel = components.Panel("CLI hints", self._cli_hints, self._cli_suggestions, collapsed=True)
         self._winning_conditions = components.Column()
         self._congrats = components.Label("congrats")
         self._git_init_button = components.Button("Run: git init", on_click=self._git_init)
@@ -37,6 +40,7 @@ class LevelUI:
                 components.Button("Menu", on_click=self._close),
             ),
             components.Box(self._description),
+            self._cli_hints_panel,
             components.Row(
                 self._winning_conditions,
                 self._check_button,
@@ -50,6 +54,16 @@ class LevelUI:
         self._title.text = level.title
         self._description.text = _wrap(level.description)
         self._congrats.text = _wrap(level.congrats)
+
+        cli_hints_available = len(level.cli) > 0
+        self._cli_hints.visible = cli_hints_available
+        self._cli_hints.text = _wrap(level.cli)
+        cli_suggestions_available = len(level.cards) > 0
+        self._cli_suggestions.visible = cli_suggestions_available
+        self._cli_suggestions.text = f"Suggestions: {level.cards}"
+        self._cli_hints_panel.visible = cli_hints_available or cli_suggestions_available
+        self._cli_hints_panel.collapsed = True
+
         self._level = level
         self._refresh()
         self.ui.visible = True

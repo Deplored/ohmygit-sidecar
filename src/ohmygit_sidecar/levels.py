@@ -58,6 +58,7 @@ class Level:
             self.title = parser.params['title']
             self.cards = parser.params.get('cards', "")
             self.description = '\n'.join(parser.sections['description'])
+            self.cli: str = "\n".join(parser.sections.get("cli", []))
             self.congrats = '\n'.join(parser.sections.get('congrats', []))
             self.actions = "\n".join(parser.sections.get("actions", []))
             self.setup = parser.sections.get('setup', [])
