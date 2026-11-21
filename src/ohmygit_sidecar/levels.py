@@ -45,6 +45,28 @@ class WinningConditionsParser:
             self.title = None
             self.command.clear()
 
+class LevelRepo:
+    def __init__(self, path: Path, setup: list[str], winning_conditions: list[str], actions: str):
+        self.path = path
+        self.setup = setup
+        self.actions = actions
+
+        self._bash = Bash(path)
+        self.winning_conditions = WinningConditionsParser().parse(winning_conditions, self._bash)
+
+    def load(self):
+        self.path.mkdir(parents=True, exist_ok=True)
+        if not self._bash.repo_exists():
+            self._bash.init(self.setup)
+
+    def perform_actions(self):
+        self._bash.run(self.actions)
+
+    def run_git_init(self):
+        self._bash.init([])
+
+
+YOURS = "yours"
 
 class Level:
     def __init__(self, path: Path):
@@ -60,27 +82,37 @@ class Level:
             self.description = '\n'.join(parser.sections['description'])
             self.cli: str = "\n".join(parser.sections.get("cli", []))
             self.congrats = '\n'.join(parser.sections.get('congrats', []))
-            self.actions = "\n".join(parser.sections.get("actions", []))
-            self.setup = parser.sections.get('setup', [])
-            self.winning_conditions: list[WinningCondition] = (
-                WinningConditionsParser().parse(
-                    parser.sections.get("win", []), self._bash
+            self.winning_conditions = []
+
+            self.repos = []
+            raw_repo_names = [section_name.replace("setup", "") for section_name in parser.sections if section_name.startswith("setup")]
+            for raw_repo_name in raw_repo_names:
+                repo_name = raw_repo_name.strip() or YOURS
+                repo = LevelRepo(
+                    self.saves.joinpath(repo_name),
+                    parser.sections.get(f"setup{raw_repo_name}", []),
+                    parser.sections.get(f"win{raw_repo_name}", []),
+                    "\n".join(parser.sections.get(f"actions{raw_repo_name}", [])),
                 )
-            )
+                self.winning_conditions.extend(repo.winning_conditions)
+                if repo_name == YOURS:
+                    self.main_repo = repo
+                self.repos.append(repo)
         except KeyError:
             logger.error("Failed to parse %s", self.path)
             raise
 
     def load(self):
         self.saves.mkdir(parents=True, exist_ok=True)
-        if not self._bash.repo_exists():
-            self._bash.init(self.setup)
+        for repo in self.repos:
+            repo.load()
 
     def run_git_init(self):
-        self._bash.init([])
+        self.main_repo.run_git_init()
 
     def perform_actions(self):
-        self._bash.run(self.actions)
+        for repo in self.repos:
+            repo.perform_actions()
 
 
 class Chapter:
