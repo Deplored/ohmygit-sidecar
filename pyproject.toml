@@ -22,3 +22,6 @@ build-backend = "uv_build"
 
 [tool.pylint.'MESSAGES CONTROL']
 disable = "missing-module-docstring,missing-class-docstring,missing-function-docstring,line-too-long"
+
+[tool.ruff]
+line-length = 200

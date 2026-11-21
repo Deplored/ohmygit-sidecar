@@ -6,8 +6,6 @@ from bui import components
 
 from ohmygit_sidecar import levels, tools
 
-PATH_TEMPLATE = "$FOLDER"
-
 logger = logging.getLogger(__name__)
 
 @dataclass
@@ -22,7 +20,7 @@ class ToolsUI:
         def create_custom(name):
             create(name)
 
-        def create(name: str, argument: str = PATH_TEMPLATE, path: str = ""):
+        def create(name: str, argument: str = "", path: str = ""):
             tool = tools.Tool(name, argument, path)
             tools.data.append(tool)
             self._mark_dirty()
@@ -33,21 +31,25 @@ class ToolsUI:
                 components.Popover(
                     "Add new",
                     components.Button(
-                        "Predefined: VS Code",
-                        on_click=lambda: create("VS Code", PATH_TEMPLATE, "code"),
+                        "Predefined: SourceGit",
+                        on_click=lambda: create("SourceGit", ".", "sourcegit"),
+                    ),
+                    components.Button("Predefined: SourceTree", on_click=lambda: create("SourceTree", "-f .", "sourcetree")),
+                    components.Button(
+                        "Predefined: Git for Windows (bash)",
+                        on_click=lambda: create("Git for Windows", "-i", "git-bash"),
                     ),
                     components.Button(
-                        "Predefined: SourceGit",
-                        on_click=lambda: create(
-                            "SourceGit", PATH_TEMPLATE, "sourcegit"
-                        ),
+                        "Predefined: VS Code",
+                        on_click=lambda: create("VS Code", ".", "code"),
+                    ),
+                    components.Button(
+                        "Predefined: Rio",
+                        on_click=lambda: create("Rio", "", "rio"),
                     ),
                     components.TextField("custom", "", on_change=create_custom),
                 ),
                 self._save_changes_button,
-            ),
-            components.Label(
-                f"{PATH_TEMPLATE} in argument will be replaced with task's path"
             ),
         )
         self.launcher = components.Row()
@@ -94,6 +96,6 @@ class ToolsUI:
 
     def _launch(self, tool: tools.Tool):
         path = str(self._level.saves)
-        spec = [tool.path, tool.argument.replace(PATH_TEMPLATE, path)]
+        spec = [tool.path] + tool.argument.split()
         logger.info("Launching %s", spec)
         subprocess.Popen(spec, cwd=path, shell=True)

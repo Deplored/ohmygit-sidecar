@@ -11,7 +11,6 @@ logger = logging.getLogger(__name__)
 
 class LevelUI:
     def __init__(self, tools: components.Component, on_close: Callable[[levels.Level], None]):
-        self._tools = tools
         self._on_close = on_close
         self._level: levels.Level | None = None
         self.ui = components.Column(visible=False)
@@ -84,8 +83,7 @@ class LevelUI:
         if success:
             self._level.perform_actions()
 
-        repo_exists = self._level.saves.joinpath('.git').exists()
-        self._tools.visible = repo_exists
+        repo_exists = self._level.saves.joinpath(".git").exists()
         self._git_init_button.visible = "init" in self._level.cards and not repo_exists
 
     def _get_or_create_winning_condition(self, index: int) -> components.Checkbox:
