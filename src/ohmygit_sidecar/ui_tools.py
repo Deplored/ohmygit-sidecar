@@ -91,6 +91,5 @@ class ToolsUI:
         self._mark_dirty()
 
     def _launch(self, tool: tools.Tool):
-        path = str(self._level.saves)
         spec = [tool.path] + tool.argument.split()
-        ipc.launch(spec, cwd=path)
+        ipc.launch(spec, cwd=str(self._level.main_repo.path))

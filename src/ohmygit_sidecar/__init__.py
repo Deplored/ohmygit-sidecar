@@ -1,23 +1,23 @@
-import logging
-
 from bui import components
 
-from ohmygit_sidecar import levels, tools, ui_menu
+from ohmygit_sidecar import debug, levels, tools, ui_menu
 from ohmygit_sidecar.ui_level import LevelUI
 from ohmygit_sidecar.ui_tools import ToolsUI
 
-logging.basicConfig(level=logging.INFO)
-
 
 def main() -> None:
+    debug.init()
     app = components.App(
         "Oh My Git! Sidecar",
         (640, 480),
     )
     tools_ui = ToolsUI()
     menu = components.Column(
-        components.Panel("Tools", tools_ui.editor, collapsed=len(tools.data) > 0),
-        components.Spacer()
+        components.Column(
+            components.Panel("Tools", tools_ui.editor, collapsed=len(tools.data) > 0),
+            components.Panel("Preferences", components.Checkbox("Verbose logging", False, on_change=debug.apply_verbose_logging), collapsed=True),
+        ),
+        components.Spacer(),
     )
 
     def show_menu(level: levels.Level):

@@ -24,7 +24,8 @@ class LevelUI:
         self._cli_hints = components.Label("")
         self._cli_suggestions = components.Label("")
         self._cli_hints_panel = components.Panel("CLI hints", self._cli_hints, self._cli_suggestions, collapsed=True)
-        self._winning_conditions = components.Column()
+        self._winning_conditions_parent = components.Column()
+        self._winning_conditions: list[components.Checkbox] = []
         self._congrats = components.Label("congrats")
         self._git_init_button = components.Button("Run: git init", on_click=self._git_init)
         self._congrats_parent = components.Box(
@@ -42,7 +43,7 @@ class LevelUI:
             components.Box(self._description),
             self._cli_hints_panel,
             components.Row(
-                self._winning_conditions,
+                self._winning_conditions_parent,
                 self._check_button,
             ),
             tools,
@@ -69,7 +70,7 @@ class LevelUI:
         self.ui.visible = True
 
     def _open_folder(self):
-        showinfm.show_in_file_manager(str(self._level.saves))
+        showinfm.show_in_file_manager(str(self._level.main_repo.path))
 
     def _close(self):
         self.ui.visible = False
@@ -93,8 +94,8 @@ class LevelUI:
                 success = False
             checkbox.visible = True
             index += 1
-        while index < len(self._winning_conditions.children):
-            self._winning_conditions.children[index].visible = False
+        while index < len(self._winning_conditions):
+            self._winning_conditions[index].visible = False
             index += 1
 
         self._check_button.enabled = not success
@@ -102,13 +103,14 @@ class LevelUI:
         if success:
             self._level.perform_actions()
 
-        repo_exists = self._level.saves.joinpath(".git").exists()
+        repo_exists = self._level.main_repo.exists()
         self._git_init_button.visible = "init" in self._level.cards and not repo_exists
 
     def _get_or_create_winning_condition(self, index: int) -> components.Checkbox:
-        if index < len(self._winning_conditions.children):
-            return self._winning_conditions.children[index]
+        if index < len(self._winning_conditions):
+            return self._winning_conditions[index]
         else:
             checkbox = components.Checkbox("", False, enabled=False)
-            self._winning_conditions.add(checkbox)
+            self._winning_conditions.append(checkbox)
+            self._winning_conditions_parent.add(checkbox)
             return checkbox

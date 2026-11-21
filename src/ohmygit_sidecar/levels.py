@@ -65,6 +65,9 @@ class LevelRepo:
     def run_git_init(self):
         self._bash.init([])
 
+    def exists(self):
+        return self.path.joinpath(".git").exists()
+
 
 YOURS = "yours"
 

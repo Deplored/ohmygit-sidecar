@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from platformdirs import PlatformDirs
 
 dirs = PlatformDirs("omgsidecar", "Frozen District")
