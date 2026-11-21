@@ -21,8 +21,8 @@ class ToolsUI:
         def create_custom(name):
             create(name)
 
-        def create(name: str, argument: str = "", path: str = ""):
-            tool = tools.Tool(name, argument, path)
+        def create(name: str, path: str = "", argument: str = ""):
+            tool = tools.Tool(name, path, argument)
             tools.data.append(tool)
             self._mark_dirty()
             self._add(tool)
@@ -31,13 +31,14 @@ class ToolsUI:
             components.Row(
                 components.Popover(
                     "Add new",
-                    components.Button("cmd", on_click=lambda: create("cmd", "cmd", "start")),
-                    components.Button("Git for Windows (bash)", on_click=lambda: create("Git for Windows", "-i", "git-bash")),
-                    components.Button("PowerShell", on_click=lambda: create("PowerShell", "powershell", "start")),
-                    components.Button("Rio", on_click=lambda: create("Rio", "", "rio")),
-                    components.Button("SourceGit", on_click=lambda: create("SourceGit", ".", "sourcegit")),
-                    components.Button("SourceTree", on_click=lambda: create("SourceTree", "-f .", "sourcetree")),
-                    components.Button("Visual Studio Code", on_click=lambda: create("VS Code", ".", "code")),
+                    components.Button("cmd", on_click=lambda: create("cmd", "start", "cmd")),
+                    components.Button("Emacs", on_click=lambda: create("Emacs", "emacs", "--chdir .")),
+                    components.Button("Git for Windows (bash)", on_click=lambda: create("Git for Windows", "git-bash", "-i")),
+                    components.Button("PowerShell", on_click=lambda: create("PowerShell", "start", "powershell")),
+                    components.Button("Rio", on_click=lambda: create("Rio", "rio", "")),
+                    components.Button("SourceGit", on_click=lambda: create("SourceGit", "sourcegit", ".")),
+                    components.Button("SourceTree", on_click=lambda: create("SourceTree", "sourcetree", "-f .")),
+                    components.Button("Visual Studio Code", on_click=lambda: create("VS Code", "code", ".")),
                     components.TextField("custom", "", on_change=create_custom),
                 ),
                 self._save_changes_button,

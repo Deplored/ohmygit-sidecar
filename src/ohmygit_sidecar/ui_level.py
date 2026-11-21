@@ -1,4 +1,5 @@
 import logging
+import textwrap
 from collections.abc import Callable
 
 import showinfm
@@ -9,12 +10,16 @@ from ohmygit_sidecar import levels
 logger = logging.getLogger(__name__)
 
 
+def _wrap(text: str) -> str:
+    return "\n".join(textwrap.wrap(text, width=100))
+
+
 class LevelUI:
     def __init__(self, tools: components.Component, on_close: Callable[[levels.Level], None]):
         self._on_close = on_close
         self._level: levels.Level | None = None
         self.ui = components.Column(visible=False)
-        self._title = components.Label("title", weight=3)
+        self._title = components.Label("title", bold=True, weight=3)
         self._description = components.Label("description")
         self._winning_conditions = components.Column()
         self._congrats = components.Label("congrats")
@@ -43,8 +48,8 @@ class LevelUI:
 
     def load(self, level: levels.Level):
         self._title.text = level.title
-        self._description.text = level.description
-        self._congrats.text = level.congrats
+        self._description.text = _wrap(level.description)
+        self._congrats.text = _wrap(level.congrats)
         self._level = level
         self._refresh()
         self.ui.visible = True

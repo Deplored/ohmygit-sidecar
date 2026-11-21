@@ -4,10 +4,10 @@ from ohmygit_sidecar import consts, saves
 
 
 class Tool:
-    def __init__(self, name: str = "", argument: str ="", path: str = ""):
+    def __init__(self, name: str = "", path: str = "", argument: str = ""):
         self.name = name
-        self.argument = argument
         self.path = path
+        self.argument = argument
 
     @classmethod
     def from_entry(cls, entry):
