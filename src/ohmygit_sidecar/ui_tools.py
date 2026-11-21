@@ -31,25 +31,13 @@ class ToolsUI:
             components.Row(
                 components.Popover(
                     "Add new",
-                    components.Button("Predefined: cmd", on_click=lambda: create("cmd", "cmd", "start")),
-                    components.Button(
-                        "Predefined: Git for Windows (bash)",
-                        on_click=lambda: create("Git for Windows", "-i", "git-bash"),
-                    ),
-                    components.Button("Predefined: PowerShell", on_click=lambda: create("PowerShell", "powershell", "start")),
-                    components.Button(
-                        "Predefined: Rio",
-                        on_click=lambda: create("Rio", "", "rio"),
-                    ),
-                    components.Button(
-                        "Predefined: SourceGit",
-                        on_click=lambda: create("SourceGit", ".", "sourcegit"),
-                    ),
-                    components.Button("Predefined: SourceTree", on_click=lambda: create("SourceTree", "-f .", "sourcetree")),
-                    components.Button(
-                        "Predefined: VS Code",
-                        on_click=lambda: create("VS Code", ".", "code"),
-                    ),
+                    components.Button("cmd", on_click=lambda: create("cmd", "cmd", "start")),
+                    components.Button("Git for Windows (bash)", on_click=lambda: create("Git for Windows", "-i", "git-bash")),
+                    components.Button("PowerShell", on_click=lambda: create("PowerShell", "powershell", "start")),
+                    components.Button("Rio", on_click=lambda: create("Rio", "", "rio")),
+                    components.Button("SourceGit", on_click=lambda: create("SourceGit", ".", "sourcegit")),
+                    components.Button("SourceTree", on_click=lambda: create("SourceTree", "-f .", "sourcetree")),
+                    components.Button("Visual Studio Code", on_click=lambda: create("VS Code", ".", "code")),
                     components.TextField("custom", "", on_change=create_custom),
                 ),
                 self._save_changes_button,
