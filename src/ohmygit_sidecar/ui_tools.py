@@ -1,4 +1,5 @@
 import logging
+import platform
 import subprocess
 from dataclasses import dataclass
 
@@ -30,22 +31,24 @@ class ToolsUI:
             components.Row(
                 components.Popover(
                     "Add new",
+                    components.Button("Predefined: cmd", on_click=lambda: create("cmd", "cmd", "start")),
+                    components.Button(
+                        "Predefined: Git for Windows (bash)",
+                        on_click=lambda: create("Git for Windows", "-i", "git-bash"),
+                    ),
+                    components.Button("Predefined: PowerShell", on_click=lambda: create("PowerShell", "powershell", "start")),
+                    components.Button(
+                        "Predefined: Rio",
+                        on_click=lambda: create("Rio", "", "rio"),
+                    ),
                     components.Button(
                         "Predefined: SourceGit",
                         on_click=lambda: create("SourceGit", ".", "sourcegit"),
                     ),
                     components.Button("Predefined: SourceTree", on_click=lambda: create("SourceTree", "-f .", "sourcetree")),
                     components.Button(
-                        "Predefined: Git for Windows (bash)",
-                        on_click=lambda: create("Git for Windows", "-i", "git-bash"),
-                    ),
-                    components.Button(
                         "Predefined: VS Code",
                         on_click=lambda: create("VS Code", ".", "code"),
-                    ),
-                    components.Button(
-                        "Predefined: Rio",
-                        on_click=lambda: create("Rio", "", "rio"),
                     ),
                     components.TextField("custom", "", on_change=create_custom),
                 ),
