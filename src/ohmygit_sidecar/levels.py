@@ -27,9 +27,8 @@ class WinningConditionsParser:
 
     def parse(self, data: list[str], bash: Bash) -> list[WinningCondition]:
         for line in data:
-            if len(line) == 0:
+            if line.startswith("#"):
                 self._apply(bash)
-            elif line.startswith("#"):
                 self.title = line[1:]
             else:
                 self.command.append(line)
