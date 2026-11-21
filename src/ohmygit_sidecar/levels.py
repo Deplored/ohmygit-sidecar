@@ -44,6 +44,8 @@ class WinningConditionsParser:
             self.title = None
             self.command.clear()
 
+YOURS = "yours"
+
 class LevelRepo:
     def __init__(self, name: str, path: Path, setup: str, winning_conditions: list[str], actions: str):
         self.name = name
@@ -67,16 +69,14 @@ class LevelRepo:
         self._bash.run(self.actions)
 
     def run_git_init(self):
-        self._bash.run("git init -b main .\ngit config user.name You\ngit config user.email you@example.com\ngit symbolic-ref HEAD refs/heads/main")
+        init_subcommand = "-b main" if self.name == YOURS else "--bare"
+        self._bash.run(f"git init {init_subcommand}\ngit config user.name You\ngit config user.email you@example.com\ngit symbolic-ref HEAD refs/heads/main")
 
     def exists(self):
         return self.path.joinpath(".git").exists()
 
     def add_remote(self, name: str):
         self._bash.run(f"git remote add {name} ../{name}")
-
-
-YOURS = "yours"
 
 class Level:
     def __init__(self, path: Path):
