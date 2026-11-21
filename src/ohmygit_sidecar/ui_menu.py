@@ -1,4 +1,6 @@
+import os
 import shutil
+import stat
 from collections.abc import Callable
 
 from bui import components
@@ -29,7 +31,11 @@ class LevelRow:
             self._clear_progress_button.enabled = False
 
     def _clear_progress(self):
-        shutil.rmtree(self._level.saves)
+        def remove_readonly(func, path, _):
+            os.chmod(path, stat.S_IWRITE)
+            func(path)
+
+        shutil.rmtree(self._level.saves, onexc=remove_readonly)
         self.refresh()
 
 
