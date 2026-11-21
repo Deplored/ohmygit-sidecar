@@ -22,5 +22,6 @@ all = [
     PredefinedTool("PowerShell", "start", "powershell"),
     PredefinedTool("Rio", "rio", "", "rio"),
     PredefinedTool("SourceGit", "sourcegit", ".", "sourcegit"),
-    PredefinedTool("Visual Studio Code", "code", ".", "code")
+    PredefinedTool("SourceTree", "sourcetree", "-f .", "sourcetree"),
+    PredefinedTool("Visual Studio Code", "code", ".", "code"),
 ]
