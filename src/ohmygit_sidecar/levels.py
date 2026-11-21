@@ -69,8 +69,7 @@ class LevelRepo:
         self._bash.run(self.actions)
 
     def run_git_init(self):
-        init_subcommand = "-b main" if self.name == YOURS else "--bare"
-        self._bash.run(f"git init {init_subcommand}\ngit config user.name You\ngit config user.email you@example.com\ngit symbolic-ref HEAD refs/heads/main")
+        self._bash.run("git init\ngit config user.name You\ngit config user.email you@example.com\ngit symbolic-ref HEAD refs/heads/main")
 
     def exists(self):
         return self.path.joinpath(".git").exists()
