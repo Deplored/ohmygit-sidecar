@@ -11,9 +11,9 @@ def evaluate(command: list[str], cwd: str = ".") -> bool:
         return False
 
 def launch(command: list[str], cwd: str = "."):
-    logger.info("Launching %s", command)
+    logger.info("Launching at %s: %s", cwd, command)
     subprocess.Popen(command, cwd=cwd, shell=True)
 
 def run(command: list[str], cwd: str = "."):
-    logger.info("Running %s", command)
+    logger.info("Running at %s: %s", cwd, command)
     subprocess.run(command, cwd=cwd, check=True)

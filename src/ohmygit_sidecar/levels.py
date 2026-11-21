@@ -45,7 +45,8 @@ class WinningConditionsParser:
             self.command.clear()
 
 class LevelRepo:
-    def __init__(self, path: Path, setup: list[str], winning_conditions: list[str], actions: str):
+    def __init__(self, name: str, path: Path, setup: str, winning_conditions: list[str], actions: str):
+        self.name = name
         self.path = path
         self.setup = setup
         self.actions = actions
@@ -53,19 +54,27 @@ class LevelRepo:
         self._bash = Bash(path)
         self.winning_conditions = WinningConditionsParser().parse(winning_conditions, self._bash)
 
-    def load(self):
+    def preload(self):
         self.path.mkdir(parents=True, exist_ok=True)
         if not self._bash.repo_exists():
-            self._bash.init(self.setup)
+            self.run_git_init()
+
+    def load(self):
+        if self.setup:
+            self._bash.run(self.setup)
 
     def perform_actions(self):
         self._bash.run(self.actions)
 
     def run_git_init(self):
-        self._bash.init([])
+        self._bash.run("git init -b main .")
+        self._bash.run("git symbolic-ref HEAD refs/heads/main")
 
     def exists(self):
         return self.path.joinpath(".git").exists()
+
+    def add_remote(self, name: str):
+        self._bash.run(f"git remote add {name} ../{name}")
 
 
 YOURS = "yours"
@@ -91,8 +100,9 @@ class Level:
             for raw_repo_name in raw_repo_names:
                 repo_name = raw_repo_name.strip() or YOURS
                 repo = LevelRepo(
+                    repo_name,
                     self.saves.joinpath(repo_name),
-                    parser.sections.get(f"setup{raw_repo_name}", []),
+                    "\n".join(parser.sections.get(f"setup{raw_repo_name}", [])),
                     parser.sections.get(f"win{raw_repo_name}", []),
                     "\n".join(parser.sections.get(f"actions{raw_repo_name}", [])),
                 )
@@ -105,8 +115,13 @@ class Level:
             raise
 
     def load(self):
-        logger.info("Loading winning conditions: %s", self.winning_conditions)
         self.saves.mkdir(parents=True, exist_ok=True)
+        for repo in self.repos:
+            repo.preload()
+        for repo in self.repos:
+            for other_repo in self.repos:
+                if repo != other_repo:
+                    repo.add_remote(other_repo.name)
         for repo in self.repos:
             repo.load()
 
