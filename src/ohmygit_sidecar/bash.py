@@ -1,6 +1,10 @@
-import subprocess
 from pathlib import Path
 
+from ohmygit_sidecar import ipc
+
+
+def _get_bash_command(instruction: str) -> list[str]:
+    return ["bash", "-c", instruction]
 
 class Bash:
     def __init__(self, path: Path):
@@ -13,11 +17,7 @@ class Bash:
         self.run("git init -b main .\n" + "\n".join(instructions))
 
     def evaluate(self, instruction: str) -> bool:
-        try:
-            self.run(instruction)
-            return True
-        except subprocess.CalledProcessError:
-            return False
+        return ipc.evaluate(_get_bash_command(instruction), self.cwd)
 
     def run(self, instruction: str):
-        subprocess.run(["bash", "-c", instruction], cwd=self.cwd, check=True)
+        ipc.run(_get_bash_command(instruction), self.cwd)

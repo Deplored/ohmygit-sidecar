@@ -2,7 +2,7 @@ import logging
 
 from bui import components
 
-from ohmygit_sidecar import levels, ui_menu, tools
+from ohmygit_sidecar import levels, tools, ui_menu
 from ohmygit_sidecar.ui_level import LevelUI
 from ohmygit_sidecar.ui_tools import ToolsUI
 

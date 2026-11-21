@@ -1,13 +1,9 @@
-import logging
-import platform
-import subprocess
 from dataclasses import dataclass
 
 from bui import components
 
-from ohmygit_sidecar import levels, tools
+from ohmygit_sidecar import ipc, levels, tools, tools_predefined
 
-logger = logging.getLogger(__name__)
 
 @dataclass
 class ToolDisplay:
@@ -18,29 +14,17 @@ class ToolsUI:
     def __init__(self):
         self._save_changes_button = components.Button("Save changes", on_click=self._save, enabled=False)
 
-        def create_custom(name):
-            create(name)
-
-        def create(name: str, path: str = "", argument: str = ""):
-            tool = tools.Tool(name, path, argument)
-            tools.data.append(tool)
-            self._mark_dirty()
-            self._add(tool)
+        def button(p: tools_predefined.PredefinedTool):
+            return components.Button(p.name, on_click=lambda: self._create_tool(p.name, p.path, p.arguments))
 
         self.editor = components.Column(
             components.Row(
                 components.Popover(
                     "Add new",
-                    components.Button("cmd", on_click=lambda: create("cmd", "start", "cmd")),
-                    components.Button("Emacs", on_click=lambda: create("Emacs", "emacs", "--chdir .")),
-                    components.Button("Git for Windows (bash)", on_click=lambda: create("Git for Windows", "git-bash", "-i")),
-                    components.Button("PowerShell", on_click=lambda: create("PowerShell", "start", "powershell")),
-                    components.Button("Rio", on_click=lambda: create("Rio", "rio", "")),
-                    components.Button("SourceGit", on_click=lambda: create("SourceGit", "sourcegit", ".")),
-                    components.Button("SourceTree", on_click=lambda: create("SourceTree", "sourcetree", "-f .")),
-                    components.Button("Visual Studio Code", on_click=lambda: create("VS Code", "code", ".")),
-                    components.TextField("custom", "", on_change=create_custom),
+                    *[button(p) for p in tools_predefined.all],
+                    components.TextField("custom", "", on_change=self._create_tool),
                 ),
+                components.Button("Autodiscover", on_click=self._autodiscover),
                 self._save_changes_button,
             ),
         )
@@ -59,6 +43,25 @@ class ToolsUI:
     def _save(self):
         tools.save()
         self._save_changes_button.enabled = False
+
+    def _autodiscover(self):
+        def _already_added(tool_name: str):
+            for added in tools.data:
+                if added.name == tool_name:
+                    return True
+            return False
+
+        for predefined in tools.tools_predefined.all:
+            if _already_added(predefined.name):
+                continue
+            if predefined.discover():
+                self._create_tool(predefined.name, predefined.path, predefined.arguments)
+
+    def _create_tool(self, name: str, path: str = "", argument: str = ""):
+        tool = tools.Tool(name, path, argument)
+        tools.data.append(tool)
+        self._mark_dirty()
+        self._add(tool)
 
     def _add(self, tool: tools.Tool):
         def apply_path(value):
@@ -85,9 +88,9 @@ class ToolsUI:
         self.editor.remove(display.editor_row)
         self.launcher.remove(display.launch_button)
         tools.data.remove(tool)
+        self._mark_dirty()
 
     def _launch(self, tool: tools.Tool):
         path = str(self._level.saves)
         spec = [tool.path] + tool.argument.split()
-        logger.info("Launching %s", spec)
-        subprocess.Popen(spec, cwd=path, shell=True)
+        ipc.launch(spec, cwd=path)
