@@ -13,10 +13,7 @@ def main() -> None:
     )
     tools_ui = ToolsUI()
     menu = components.Column(
-        components.Column(
-            components.Panel("Tools", tools_ui.editor, collapsed=len(tools.data) > 0),
-            components.Panel("Preferences", components.Checkbox("Verbose logging", False, on_change=debug.apply_verbose_logging), collapsed=True),
-        ),
+        components.Column(components.Panel("Tools", tools_ui.editor, collapsed=len(tools.data) > 0)),
         components.Spacer(),
     )
 

@@ -106,6 +106,7 @@ class Level:
             raise
 
     def load(self):
+        logger.info("Loading winning conditions: %s", self.winning_conditions)
         self.saves.mkdir(parents=True, exist_ok=True)
         for repo in self.repos:
             repo.load()

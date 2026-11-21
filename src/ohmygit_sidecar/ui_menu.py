@@ -1,5 +1,5 @@
-from collections.abc import Callable
 import shutil
+from collections.abc import Callable
 
 from bui import components
 

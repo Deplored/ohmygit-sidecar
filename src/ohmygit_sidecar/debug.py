@@ -1,9 +1,9 @@
+import argparse
 import logging
 
 
 def init():
-    logging.basicConfig()
-
-def apply_verbose_logging(verbose: bool):
-    logging.getLogger().setLevel(logging.INFO if verbose else logging.WARNING)
-
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--debug", action="store_true")
+    args = parser.parse_args()
+    logging.basicConfig(level=logging.INFO if args.debug else logging.WARNING)

@@ -1,4 +1,3 @@
-import logging
 import textwrap
 from collections.abc import Callable
 
@@ -6,8 +5,6 @@ import showinfm
 from bui import components
 
 from ohmygit_sidecar import levels
-
-logger = logging.getLogger(__name__)
 
 
 def _wrap(text: str) -> str:
