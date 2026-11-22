@@ -5,7 +5,7 @@ Based on [Oh My Git!](https://github.com/git-learning-game/oh-my-git)
 ## Building
 
 ```
-uv run pyinstaller --onefile --name omgsidecar entrypoint.pyw
+uv run pyinstaller --onefile --name omgsidecar entrypoint.py
 ```
 
 Don't forget to include [levels](levels)
