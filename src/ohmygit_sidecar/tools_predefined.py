@@ -13,7 +13,10 @@ class PredefinedTool:
     def discover(self) -> bool:
         if not self.discoverable_executable:
             return False
-        return ipc.evaluate(["where", self.discoverable_executable])
+        try:
+            return ipc.evaluate(["where", self.discoverable_executable])
+        except FileNotFoundError:
+            return ipc.evaluate(["which", self.discoverable_executable])
 
 all = [
     PredefinedTool("cmd", "start", "cmd"),
