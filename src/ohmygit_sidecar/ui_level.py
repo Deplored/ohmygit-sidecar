@@ -20,9 +20,9 @@ class LevelUI:
         self._description = components.Label("description")
         self._cli_hints = components.Label("")
         self._cli_suggestions = components.Label("")
-        self._cli_hints_panel = components.Panel("CLI hints", self._cli_hints, self._cli_suggestions, collapsed=True)
+        self._cli_hints_panel = components.Panel("Terminal hints", self._cli_hints, self._cli_suggestions, collapsed=True)
         self._winning_conditions_parent = components.Column()
-        self._winning_conditions: list[components.Checkbox] = []
+        self._winning_conditions: list[components.Label] = []
         self._congrats = components.Label("congrats")
         self._git_init_button = components.Button("Run: git init", on_click=self._git_init)
         self._congrats_parent = components.Box(
@@ -82,14 +82,14 @@ class LevelUI:
         index = 0
 
         while index < len(self._level.winning_conditions):
-            checkbox = self._get_or_create_winning_condition(index)
+            label = self._get_or_create_winning_condition(index)
             condition = self._level.winning_conditions[index]
-            checkbox.label = condition.title
+            label.text = condition.title
             result = condition.evaluate()
-            checkbox.value = result
+            label.set("icon", "CHECKMARK" if result else 'X')
             if not result:
                 success = False
-            checkbox.visible = True
+            label.visible = True
             index += 1
         while index < len(self._winning_conditions):
             self._winning_conditions[index].visible = False
@@ -104,11 +104,11 @@ class LevelUI:
         repo_exists = self._level.main_repo.exists()
         self._git_init_button.visible = "init" in self._level.cards and not repo_exists
 
-    def _get_or_create_winning_condition(self, index: int) -> components.Checkbox:
+    def _get_or_create_winning_condition(self, index: int) -> components.Label:
         if index < len(self._winning_conditions):
             return self._winning_conditions[index]
         else:
-            checkbox = components.Checkbox("", False, enabled=False)
-            self._winning_conditions.append(checkbox)
-            self._winning_conditions_parent.add(checkbox)
-            return checkbox
+            label = components.Label("")
+            self._winning_conditions.append(label)
+            self._winning_conditions_parent.add(label)
+            return label
