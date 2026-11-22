@@ -1,7 +1,10 @@
 import logging
+import platform
 import subprocess
 
 logger = logging.getLogger(__name__)
+
+launch_via_shell = platform.system() == "Windows"
 
 def evaluate(command: list[str], cwd: str = ".", env: dict[str,str]|None = None) -> bool:
     try:
@@ -12,7 +15,7 @@ def evaluate(command: list[str], cwd: str = ".", env: dict[str,str]|None = None)
 
 def launch(command: list[str], cwd: str = ".", env: dict[str,str]|None = None):
     logger.info("Launching at %s: %s", cwd, command)
-    subprocess.Popen(command, cwd=cwd, shell=True, env=env)
+    subprocess.Popen(command, cwd=cwd, shell=launch_via_shell, env=env)
 
 def run(command: list[str], cwd: str = ".", env: dict[str,str]|None = None):
     logger.info("Running at %s: %s", cwd, command)
