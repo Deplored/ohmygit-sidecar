@@ -8,7 +8,7 @@ from ohmygit_sidecar import levels, stats
 
 
 def _wrap(text: str) -> str:
-    return "\n".join(textwrap.wrap(text, width=100))
+    return "\n".join(textwrap.wrap(text, width=100, drop_whitespace=False, replace_whitespace=False))
 
 
 class LevelUI:
