@@ -1,1 +1,21 @@
 ENCODING = 'utf-8'
+
+GIT_CONFIG = """[user]
+	email = you@time.agency
+	name = You
+[core]
+	editor = ~/fake-editor
+[init]
+	templateDir = ""
+	defaultBranch = main
+[log]
+	decorate = true
+[advice]
+	detachedHead = false
+[receive]
+	denyCurrentBranch = ignore
+[commit]
+	gpgsign = false
+[pull]
+	rebase = false
+"""

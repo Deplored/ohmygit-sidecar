@@ -47,13 +47,13 @@ class WinningConditionsParser:
 YOURS = "yours"
 
 class LevelRepo:
-    def __init__(self, name: str, path: Path, setup: str, winning_conditions: list[str], actions: str):
+    def __init__(self, name: str, path: Path, setup: str, winning_conditions: list[str], actions: str, gitconfig: Path):
         self.name = name
         self.path = path
         self.setup = setup
         self.actions = actions
 
-        self._bash = Bash(path)
+        self._bash = Bash(path, gitconfig)
         self.winning_conditions = WinningConditionsParser().parse(winning_conditions, self._bash)
 
     def preload(self):
@@ -69,7 +69,7 @@ class LevelRepo:
         self._bash.run(self.actions)
 
     def run_git_init(self):
-        self._bash.run("git init\ngit config user.name You\ngit config user.email you@example.com\ngit symbolic-ref HEAD refs/heads/main")
+        self._bash.run("git init\ngit symbolic-ref HEAD refs/heads/main")
 
     def exists(self):
         return self.path.joinpath(".git").exists()
@@ -81,7 +81,8 @@ class Level:
     def __init__(self, path: Path):
         self.path = path
         self.saves = saves.savepath(path)
-        self._bash = Bash(self.saves)
+        self.gitconfig = self.saves.joinpath("gitconfig")
+        self._bash = Bash(self.saves, self.gitconfig)
 
         parser = Parser()
         parser.parse(self.path)
@@ -103,6 +104,7 @@ class Level:
                     "\n".join(parser.sections.get(f"setup{raw_repo_name}", [])),
                     parser.sections.get(f"win{raw_repo_name}", []),
                     "\n".join(parser.sections.get(f"actions{raw_repo_name}", [])),
+                    self.gitconfig
                 )
                 self.winning_conditions.extend(repo.winning_conditions)
                 if repo_name == YOURS:
@@ -114,6 +116,9 @@ class Level:
 
     def load(self):
         self.saves.mkdir(parents=True, exist_ok=True)
+        if self.gitconfig.exists():
+            return
+        self.gitconfig.write_text(consts.GIT_CONFIG)
         for repo in self.repos:
             repo.preload()
         for repo in self.repos:
