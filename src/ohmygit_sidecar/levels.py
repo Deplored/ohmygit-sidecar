@@ -142,7 +142,7 @@ class Chapter:
     def __init__(self, name: str):
         self.name= name
         self.path = LEVELS.joinpath(name)
-        self.levels = [Level(name, self.path.joinpath(name)) for name in self.path.joinpath('sequence').read_text(encoding=consts.ENCODING).splitlines() if len(name) > 0]
+        self.levels = [Level(f"{name}/{level_name}", self.path.joinpath(level_name)) for level_name in self.path.joinpath('sequence').read_text(encoding=consts.ENCODING).splitlines() if len(level_name) > 0]
 
 
 chapters = [Chapter(line) for line in LEVELS.joinpath('sequence').read_text(encoding=consts.ENCODING).splitlines() if len(line) > 0]

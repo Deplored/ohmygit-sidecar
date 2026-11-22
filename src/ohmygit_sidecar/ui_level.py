@@ -31,6 +31,7 @@ class LevelUI:
             components.Button("Continue", on_click=self._close),
         )
         self._check_button = components.Button("Check", on_click=self._refresh, weight=0.25)
+        self._level_id = components.Label("", enabled=False, align="right")
         self.ui.add(
             components.Row(
                 self._title,
@@ -46,6 +47,7 @@ class LevelUI:
             tools,
             self._git_init_button,
             self._congrats_parent,
+            self._level_id
         )
 
     def load(self, level: levels.Level):
@@ -61,6 +63,7 @@ class LevelUI:
         self._cli_suggestions.text = f"Suggestions: {level.cards}"
         self._cli_hints_panel.visible = cli_hints_available or cli_suggestions_available
         self._cli_hints_panel.collapsed = True
+        self._level_id.text = f"ID: {level.name}"
 
         self._level = level
         self._refresh()
@@ -84,7 +87,7 @@ class LevelUI:
         while index < len(self._level.winning_conditions):
             label = self._get_or_create_winning_condition(index)
             condition = self._level.winning_conditions[index]
-            label.text = condition.title
+            label.text = _wrap(condition.title)
             result = condition.evaluate()
             label.set("icon", "CHECKMARK" if result else 'X')
             if not result:
