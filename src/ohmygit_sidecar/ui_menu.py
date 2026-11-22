@@ -5,7 +5,7 @@ from collections.abc import Callable
 
 from bui import components
 
-from ohmygit_sidecar import levels
+from ohmygit_sidecar import levels, stats
 
 
 class LevelRow:
@@ -23,12 +23,9 @@ class LevelRow:
         self.refresh()
 
     def refresh(self):
-        if self._level.saves.exists():
-            self._title_label.text = "Started"
-            self._clear_progress_button.enabled = True
-        else:
-            self._title_label.text = "Not started"
-            self._clear_progress_button.enabled = False
+        saves_exist = self._level.saves.exists()
+        self._clear_progress_button.enabled = saves_exist
+        self._title_label.text = "Completed" if self._level.name in stats.completed_levels else "Started" if saves_exist else "Not started"
 
     def _clear_progress(self):
         def remove_readonly(func, path, _):

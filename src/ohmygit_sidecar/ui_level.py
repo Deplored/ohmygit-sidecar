@@ -4,7 +4,7 @@ from collections.abc import Callable
 import showinfm
 from bui import components
 
-from ohmygit_sidecar import levels
+from ohmygit_sidecar import levels, stats
 
 
 def _wrap(text: str) -> str:
@@ -98,6 +98,7 @@ class LevelUI:
         self._check_button.enabled = not success
         self._congrats_parent.visible = success
         if success:
+            stats.level_completed(self._level.name)
             self._level.perform_actions()
 
         repo_exists = self._level.main_repo.exists()

@@ -79,7 +79,8 @@ class LevelRepo:
         self._bash.run(f"git remote add {name} ../{name}")
 
 class Level:
-    def __init__(self, path: Path):
+    def __init__(self, name: str, path: Path):
+        self.name = name
         self.path = path
         self.saves = saves.savepath(path)
         self.gitconfig = self.saves.joinpath("gitconfig")
@@ -141,7 +142,7 @@ class Chapter:
     def __init__(self, name: str):
         self.name= name
         self.path = LEVELS.joinpath(name)
-        self.levels = [Level(self.path.joinpath(name)) for name in self.path.joinpath('sequence').read_text(encoding=consts.ENCODING).splitlines() if len(name) > 0]
+        self.levels = [Level(name, self.path.joinpath(name)) for name in self.path.joinpath('sequence').read_text(encoding=consts.ENCODING).splitlines() if len(name) > 0]
 
 
 chapters = [Chapter(line) for line in LEVELS.joinpath('sequence').read_text(encoding=consts.ENCODING).splitlines() if len(line) > 0]
