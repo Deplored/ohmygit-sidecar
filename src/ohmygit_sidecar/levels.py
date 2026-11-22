@@ -60,6 +60,7 @@ class LevelRepo:
         self.path.mkdir(parents=True, exist_ok=True)
         if not self._bash.repo_exists():
             self.run_git_init()
+            self._bash.run(consts.GIT_CONFIG_COMMANDS)
 
     def load(self):
         if self.setup:

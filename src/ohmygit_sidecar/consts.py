@@ -3,8 +3,6 @@ ENCODING = 'utf-8'
 GIT_CONFIG = """[user]
 	email = you@time.agency
 	name = You
-[core]
-	editor = ~/fake-editor
 [init]
 	templateDir = ""
 	defaultBranch = main
@@ -19,3 +17,11 @@ GIT_CONFIG = """[user]
 [pull]
 	rebase = false
 """
+
+GIT_CONFIG_COMMANDS="""git config user.email you@time.agency
+git config user.name You
+git config log.decorate true
+git config advice.detachedHead false
+git config receive.denyCurrentBranch ignore
+git config commit.gpgsign false
+git config pull.rebase false"""
