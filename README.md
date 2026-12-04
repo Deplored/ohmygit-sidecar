@@ -5,7 +5,7 @@ Based on [Oh My Git!](https://github.com/git-learning-game/oh-my-git)
 ## Building
 
 ```
-uv run pyinstaller --onefile --name omgsidecar entrypoint.py
+uv run python -m nuitka --mode=onefile --project --windows-console-mode=hide
 ```
 
 Don't forget to include [levels](levels)

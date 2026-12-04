@@ -28,5 +28,6 @@ line-length = 200
 
 [dependency-groups]
 dev = [
-    "pyinstaller>=6.22.3",
+    "nuitka[app]>=4.4.1",
+    "uv-build>=0.13.12",
 ]
