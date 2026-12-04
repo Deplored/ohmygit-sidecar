@@ -3,7 +3,7 @@ from collections.abc import Callable
 import showinfm
 from bui import components
 
-from ohmygit_sidecar import levels, stats
+from ohmygit_sidecar import cards, levels, stats
 
 
 def _wrap(text: str) -> str:
@@ -19,7 +19,7 @@ class LevelUI:
         self._description = components.Label("description")
         self._cli_hints = components.Label("")
         self._cli_suggestions = components.Label("")
-        self._cli_hints_panel = components.Panel("Terminal hints", self._cli_hints, self._cli_suggestions, collapsed=True)
+        self._cli_hints_panel = components.Panel("Command line hints", self._cli_hints, self._cli_suggestions, collapsed=True)
         self._winning_conditions_parent = components.Column()
         self._winning_conditions: list[components.Label] = []
         self._congrats = components.Label("congrats")
@@ -59,7 +59,7 @@ class LevelUI:
         self._cli_hints.text = _wrap(level.cli)
         cli_suggestions_available = len(level.cards) > 0
         self._cli_suggestions.visible = cli_suggestions_available
-        self._cli_suggestions.text = f"Suggestions: {level.cards}"
+        self._cli_suggestions.text = f"Suggestions:\n{cards.format(level.cards)}"
         self._cli_hints_panel.visible = cli_hints_available or cli_suggestions_available
         self._cli_hints_panel.collapsed = True
         self._level_id.text = f"ID: {level.name}"
