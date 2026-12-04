@@ -9,7 +9,7 @@ def main() -> None:
     debug.init()
     app = components.App(
         "Oh My Git! Sidecar",
-        (640, 480),
+        (960, 640),
     )
     tools_ui = ToolsUI()
     menu = components.Column(
