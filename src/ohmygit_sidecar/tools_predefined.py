@@ -27,4 +27,5 @@ all = [
     PredefinedTool("SourceGit", "sourcegit", ".", "sourcegit"),
     PredefinedTool("SourceTree", "sourcetree", "-f .", "sourcetree"),
     PredefinedTool("Visual Studio Code", "code", ".", "code"),
+    PredefinedTool("Zed", "zeditor", "--classic .", "zeditor")
 ]
