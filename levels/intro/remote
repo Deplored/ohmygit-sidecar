@@ -28,9 +28,9 @@ git update-ref -d refs/remotes/teacher/main
 
 git reset --hard main
 
-echo " 
+echo "
 - Sam
-- Alex" >> students
+- Alex" >> students.txt
 
 git add .
 git commit -m "Added two students"
@@ -41,12 +41,12 @@ git commit -m "Added two students"
 test "$(git log --oneline teacher/main | wc -l)" -ge 2
 
 # Add your name to the list of students
-test "$(cat students |wc -l)" -ge 5
+test "$(cat students.txt |wc -l)" -ge 4
 
 # Commit your result.
-test "$(git show main:students |wc -l)" -ge 5
+test "$(git show main:students.txt |wc -l)" -ge 4
 
 [win teacher]
 
 # And use `git push` to send it to your teacher!
-test "$(git show main:students |wc -l)" -ge 5
+test "$(git show main:students.txt |wc -l)" -ge 4

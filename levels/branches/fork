@@ -9,52 +9,49 @@ Can you find out when things went wrong in this zoo? Then, go back to the last g
 
 [cli]
 
-The blue animal represents a concept known as the "HEAD pointer" in Git: It shows you which commit is the current one.
+"HEAD pointer" in Git: shows you which commit is the currently checked out one.
 
-Here's a cool trick to go to the previous commit: 
+Here's a cool trick to go to the previous commit:
 
-    git checkout HEAD^
+    git checkout HEAD~1
 
-You can also go back two commits by typing, for example: 
+You can also go back two commits by typing, for example:
 
     git checkout HEAD~2
 
 [setup]
 
 mkdir cage
-echo "Looks very hungry." > cage/lion
+echo "Looks very hungry." > cage/lion.txt
 
 echo "A small child.
-It really loves cats!" > child
+It really loves cats!" > child.txt
 git add .
 git commit -m "The beginning"
 
-echo "It's holding a lollipop." >> child
+echo "It's holding a lollipop." >> child.txt
 git commit -am "The child buys something"
 
-mv child cage
+mv child.txt cage
 git add .
 git commit -m "The child climbs somewhere"
 
-git rm cage/child
-echo "Looks happy. :)" > cage/lion
+git rm cage/child.txt
+echo "Looks happy. :)" > cage/lion.txt
 git add .
 git commit -m "Oh no"
 
-echo "It's sleeping." > cage/lion
+echo "It's sleeping." > cage/lion.txt
 git add .
 git commit -m "Nap time!"
-
-git checkout --detach
-git branch -d main
 
 [win]
 
 # Make sure that the child is happy.
-git ls-tree --name-only -r HEAD | grep child
+git ls-tree --name-only -r HEAD | grep child.txt
 
 # Make sure that the lion gets something to eat.
-git show HEAD:cage/lion | grep -v "very hungry"
+git show HEAD:cage/lion.txt | grep -v "very hungry"
 
 [congrats]
 

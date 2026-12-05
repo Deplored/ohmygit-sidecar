@@ -3,40 +3,41 @@ cards = checkout commit-auto
 
 [description]
 
-The yellow boxes are frozen points in time, we call them "commits"! You can travel between them using the "checkout" card! (Try it!)
+You can travel between different frozen points in time. We call these snapshots "commits"!
+To travel in time use "checkout" command, or equivalent in your git tool.
+For graphical interfaces it's usually double-click or right-click in the graph view.
 
-Can you find out what happened here? Then, while on the last commit, edit the files to fix the problem, and make a new commit!
+If you get any prompts about "detaching your HEAD" - do not worry.
+Git is just a computer program, and thus it cannot harm you physically.
+(spoiler: "detached HEAD" means you're currently not using git branches)
 
 [cli]
 
-To checkout a specific commit, type `git checkout`, then a space, and then right click on the commit you want!
-
-This will insert the commit's unique identifier!
+To checkout a specific commit, type `git checkout`, then a space, and then the commit's hash.
 
 [setup]
 
 echo "This piggy bank belongs to the big sister.
-It contains 10 coins." > piggy_bank
+It contains 10 coins." > piggy_bank.txt
 git add .
 git commit -m "The beginning"
 
-echo "A young girl with brown, curly hair." > little_sister
+echo "A young girl with brown, curly hair." > little_sister.txt
 git add .
 git commit -m "Little sister comes in"
 
-echo "Has 10 coins." >> little_sister
+echo "Has 10 coins." >> little_sister.txt
 echo "This piggy bank belongs to the big sister.
-It is empty." > piggy_bank
+It is empty." > piggy_bank.txt
 git add .
 git commit -m "Little sister does something"
 
 git checkout HEAD^^
-git branch -df main
 
 [win]
 
 # Restore sisterly peace.
-{ git show HEAD:piggy_bank | grep "10 coins"; } && { git show HEAD:little_sister | grep -v "10 coins"; } && { git rev-parse HEAD^^^; }
+{ git show HEAD:piggy_bank.txt | grep "10 coins"; } && { git show HEAD:little_sister.txt | grep -v "10 coins"; } && { git rev-parse HEAD^^^; }
 
 [congrats]
 
