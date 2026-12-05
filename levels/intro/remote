@@ -17,7 +17,7 @@ Welcome to time travel school! :) I'll see you for your first class tomorrow!
 
 [setup]
 
-echo "~ List of current students ~" > students
+echo "~ List of current students ~" > students.txt
 git add .
 git commit -m "Initial version"
 git push -u teacher main
@@ -41,12 +41,12 @@ git commit -m "Added two students"
 test "$(git log --oneline teacher/main | wc -l)" -ge 2
 
 # Add your name to the list of students
-test "$(cat students.txt |wc -l)" -ge 4
+test "$(cat students.txt |wc -l)" -ge 5
 
 # Commit your result.
-test "$(git show main:students.txt |wc -l)" -ge 4
+test "$(git show main:students.txt |wc -l)" -ge 5
 
 [win teacher]
 
 # And use `git push` to send it to your teacher!
-test "$(git show main:students.txt |wc -l)" -ge 4
+test "$(git show main:students.txt |wc -l)" -ge 5

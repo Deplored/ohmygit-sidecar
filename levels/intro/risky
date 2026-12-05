@@ -26,7 +26,7 @@ echo "~ Why I want to learn Git ~
 
 [actions]
 
-test "$(cat form.txt | wc -l )" -ge 4 && echo "(Has been stolen by your cat.)
+test "$(cat form.txt | wc -l )" -ge 5 && echo "(Has been stolen by your cat.)
 
 
 
@@ -37,4 +37,4 @@ test "$(cat form.txt | wc -l )" -ge 4 && echo "(Has been stolen by your cat.)
 [win]
 
 # Add another line to form.txt!
-test "$(cat form.txt | wc -l )" -ge 4
+test "$(cat form.txt | wc -l )" -ge 5
