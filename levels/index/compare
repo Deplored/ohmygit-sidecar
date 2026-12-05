@@ -14,19 +14,19 @@ git branch --show-current | grep step-by-step
 
 [setup]
 
-echo "A small, but heavy glass ball." > ball
-echo "A thin book, that's standing upright." > book
-echo "A candle, burning with a blue flame." > candle
-echo "A smoke detector. It's absolutely silent." > smoke_detector
+echo "A small, but heavy glass ball." > ball.txt
+echo "A thin book, that's standing upright." > book.txt
+echo "A candle, burning with a blue flame." > candle.txt
+echo "A smoke detector. It's absolutely silent." > smoke_detector.txt
 
 git add .
 git commit -m "The beginning"
 
 git branch -M all-at-once
 
-echo "The ball is now touching the book." > ball
-echo "The book has fallen over." > book
-echo "The candle has been blown out." > candle
+echo "The ball is now touching the book." > ball.txt
+echo "The book has fallen over." > book.txt
+echo "The candle has been blown out." > candle.txt
 
 git commit -am "The end"
 
@@ -34,13 +34,13 @@ git checkout HEAD^
 
 git checkout -b step-by-step
 
-echo "The ball is now touching the book." > ball
+echo "The ball is now touching the book." > ball.txt
 git commit -am "The ball rolls towards the book"
 
-echo "The book has fallen over." > book
+echo "The book has fallen over." > book.txt
 git commit -am "The book falls over"
 
-echo "The candle has been blown out." > candle
+echo "The candle has been blown out." > candle.txt
 git commit -am "The book blows out the candle"
 
 git checkout HEAD~3
@@ -48,4 +48,4 @@ git checkout HEAD~3
 [win]
 
 # Pick the timeline that's clearer, and make the alarm go off!
-git show step-by-step:smoke_detector | tail -n 1 | grep -v "absolutely silent"
+git show step-by-step:smoke_detector.txt | tail -n 1 | grep -v "absolutely silent"
