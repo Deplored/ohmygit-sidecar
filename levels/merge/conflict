@@ -13,26 +13,26 @@ Let your finalized timeline be the "main" one.
 
 [setup]
 
-echo "Just woke up. Is hungry." > sam
+echo "Just woke up. Is hungry." > sam.txt
 git add .
 git commit -m "The beginning"
 
 git checkout -b pancakes
-echo "Had blueberry pancakes with maple syrup for breakfast." > sam
+echo "Had blueberry pancakes with maple syrup for breakfast." > sam.txt
 git add .
 git commit -m "Pancakes!"
 
 echo "
-Is at work." >> sam
+Is at work." >> sam.txt
 git commit -am "Go to work"
 
 git checkout -b muesli main
-echo "Had muesli with oats and strawberries for breakfast." > sam
+echo "Had muesli with oats and strawberries for breakfast." > sam.txt
 git add .
 git commit -m "Muesli!"
 
 echo "
-Is at work." >> sam
+Is at work." >> sam.txt
 git commit -am "Go to work"
 
 git checkout main
