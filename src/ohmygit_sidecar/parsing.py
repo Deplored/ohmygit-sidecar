@@ -17,13 +17,13 @@ class Parser:
     def parse(self, path: Path):
         data = path.read_text(encoding=consts.ENCODING)
         for line in data.splitlines():
-            if len(line) == 0:
-                continue
             if line.startswith('['):
                 self._add_section()
                 self._section_name = line.strip('[]')
                 continue
             if self._section_name is None:
+                if len(line) == 0:
+                    continue
                 try:
                     parts = line.split('=')
                     self.params[parts[0].strip()] = parts[1].strip()
