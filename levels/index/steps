@@ -7,22 +7,22 @@ The index is really useful, because it allows us to be precise about which chang
 
 [setup]
 
-echo "A hammer, balancing on its handle." > hammer
-echo "A bottle, containing a clear liquid." > bottle
-echo "A white sugar cube." > sugar_cube
+echo "A hammer, balancing on its handle." > hammer.txt
+echo "A bottle, containing a clear liquid." > bottle.txt
+echo "A white sugar cube." > sugar_cube.txt
 
 git add .
 git commit -m "The beginning"
 
 [win]
 
-# Make changes to all three objects, to form a logical sequence of events!
+# Make changes to all three objects, to form a logical sequence of events! Use "check" button before commiting anything.
 test "$(git diff --name-only | wc -l)" -eq 3 || file -f .git/candle-changed && touch .git/candle-changed
 
-# Only add one of these changes!
+# Only add one of these changes! Use "check" button before commiting anything.
 test "$(git diff --cached --name-only | wc -l)" -eq 1 || file -f .git/candle-added && touch .git/candle-added
 
-# And make a commit.
+# Only add one of these changes and make a commit.
 COUNT=0
 for commit in $(git cat-file --batch-check='%(objectname) %(objecttype)' --batch-all-objects | grep 'commit$' | cut -f1 -d' '); do
     if test "$(git diff --name-only $commit $commit^ | wc -l)" -eq 1; then
