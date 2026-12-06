@@ -7,11 +7,11 @@ class Card:
     description: str
 
 OPS: dict[str, Card] = {
-    "init": Card("git init", "Drag this card into the empty space above to initialize the time machine!"),
+    "init": Card("git init", "Initializes the time machine!"),
     "clone": Card("git clone ../[remote] .", "Create your own copy of someone else's repo."),
     "config-name": Card("git config --global user.name [string]", "Set your name."),
     "config-email": Card("git config --global user.email [string]", "Set your email address."),
-    "checkout": Card("git checkout [commit, ref]", "Drag this card to a commit or to a branch to travel to it!"),
+    "checkout": Card("git checkout [commit, ref]", "Travel to a commit or a branch."),
     "checkout-file": Card("git checkout [file]", "Reset changes in a local file."),
     "checkout-from": Card("git checkout [commit, ref] [file]", "Get the file contents from the specified commits, and reset both the working directory, as well as the index, to it."),
     "commit-a": Card("git commit -a", "Make a new commit, after automatically adding all changes to the index. You'll be asked to enter a short description of what you changed."),
@@ -30,8 +30,8 @@ OPS: dict[str, Card] = {
     "cherry-pick": Card("git cherry-pick [commit]", "Repeat the specified action on top of your current timeline."),
     "revert": Card("git revert [commit]", "Make a new commit that reverts the changes of the specified commit."),
     "bisect-start": Card("git bisect start", "Start looking for the commit where things got bad."),
-    "bisect-good": Card("git bisect good", "State that the current commit is good! When you're automatically transferred, keep playing the `good` and `bad` cards!"),
-    "bisect-bad": Card("git bisect bad", "State that the current commit is bad! When you're automatically transferred, keep playing the `good` and `bad` cards!"),
+    "bisect-good": Card("git bisect good", "State that the current commit is good!"),
+    "bisect-bad": Card("git bisect bad", "State that the current commit is bad!"),
     "add": Card("git add [file]", "Update the index version of the file to its current real content."),
     "rm": Card("git rm [file]", "Delete a file both in the working directory, as well as the index."),
     "commit": Card("git commit", "Make a commit from the current index."),
