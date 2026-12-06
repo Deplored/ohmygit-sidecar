@@ -101,7 +101,7 @@ class LevelUI:
         self._congrats_parent.visible = success
         if success:
             stats.level_completed(self._level.name)
-            self._level.perform_actions()
+        self._level.perform_actions()
 
         repo_exists = self._level.main_repo.exists()
         self._git_init_button.visible = "init" in self._level.cards and not repo_exists

@@ -7,19 +7,19 @@ Both you and your friend have been working on the file, and want to sync up!
 
 [setup yours]
 
-echo "The bike shed should be ???" > file
+echo "The bike shed should be ???" > file.txt
 git add .
 git commit -m "initial"
 
 git push -u friend main
 
-echo "The bike shed should be green" > file
+echo "The bike shed should be green" > file.txt
 
 [setup friend]
 
 git checkout main
 
-echo "The bike shed should be blue" > file
+echo "The bike shed should be blue" > file.txt
 git commit -a -m "friends version"
 
 [win]

@@ -104,7 +104,7 @@ class Level:
                     repo_name,
                     self.saves.joinpath(repo_name),
                     "\n".join(parser.sections.get(f"setup{raw_repo_name}", [])),
-                    parser.sections.get(f"win{raw_repo_name}", []),
+                    parser.sections.get(f"win{raw_repo_name}", parser.sections.get("win", []) if repo_name == YOURS else []),
                     "\n".join(parser.sections.get(f"actions{raw_repo_name}", [])),
                     self.gitconfig
                 )
