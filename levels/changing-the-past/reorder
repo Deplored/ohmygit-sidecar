@@ -5,9 +5,13 @@ cards = checkout commit-auto reset-hard rebase-interactive cherry-pick
 
 Oops, looks like there's something messed up here. Can you put the events back into their correct order?
 
-There are two ways to do this: You can drag the "interactive rebase" card to the commit before the one you want to change, then reorder the lines in the file that opens, and save it.
+There are two ways to do this:
+- You can use the "interactive rebase" with the commit before the one you want to change,
+    then reorder the lines in the file (or popup) that opens, and save it.
+- Or you can reset the main tag to the very first commit,
+    and then cherry-pick single commits in the order you want.
 
-Or you can reset the main tag to the very first commit, and then cherry-pick single commits in the order you want. You have cards for both approaches!
+Whichever way you choose - the result will be exactly the same!
 
 [setup]
 
@@ -19,7 +23,7 @@ You are NOT wearing pants.
 
 You are NOT wearing a shirt.
 
-You are NOT wearing shoes." > you
+You are NOT wearing shoes." > you.txt
 git add .
 
 git commit -m "The Beginning"
@@ -32,7 +36,7 @@ You are NOT wearing pants.
 
 You are NOT wearing a shirt.
 
-You are wearing shoes." > you
+You are wearing shoes." > you.txt
 git commit -am "Put on shoes"
 
 echo "You just woke up.
@@ -43,7 +47,7 @@ You are wearing pants.
 
 You are NOT wearing a shirt.
 
-You are wearing shoes." > you
+You are wearing shoes." > you.txt
 git commit -am "Put on pants"
 
 echo "You just woke up.
@@ -54,7 +58,7 @@ You are wearing pants.
 
 You are NOT wearing a shirt.
 
-You are wearing shoes." > you
+You are wearing shoes." > you.txt
 git commit -am "Put on underwear"
 
 echo "You just woke up.
@@ -65,7 +69,7 @@ You are wearing pants.
 
 You are wearing a shirt.
 
-You are wearing shoes." > you
+You are wearing shoes." > you.txt
 git commit -am "Put on shirt"
 
 [win]

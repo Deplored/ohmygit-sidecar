@@ -3,9 +3,15 @@ cards = checkout commit-auto reset-hard rebase
 
 [description]
 
-Okay - turns out that saving time in the morning by utilizing parallel universes is against the regulations of the International Time Travel Association. You'll have to do your tasks in sequence after all.
+Okay - turns out that saving time in the morning by utilizing parallel universes is against
+the regulations of the International Time Travel Association.
+You'll have to do your tasks in sequence after all.
 
-See the "rebase" card? When you drag it to a commit, it will copy the events in your current timeline after the specified one! This way, make a clean, linear timeline where you visit all three shops.
+Git operation that handles rewriting history is called "rebase".
+Rebasing a timeline on top of another copies all it's events to the other timpeline
+and makes them happen after the other timeline's events.
+
+This way, make a clean, linear timeline where you visit all three shops.
 
 Again, we want to make that our base reality - the "main" branch should point to that timeline!
 
@@ -15,7 +21,7 @@ echo "You do not have a baguette.
 
 You do not have coffee.
 
-You do not have a donut." > you
+You do not have a donut." > you.txt
 
 git add .
 git commit -m "The Beginning"
@@ -25,7 +31,7 @@ echo "You have a baguette.
 
 You do not have coffee.
 
-You do not have a donut." > you
+You do not have a donut." > you.txt
 git add .
 git commit -m "You buy a baguette"
 
@@ -33,7 +39,7 @@ echo "You ate a baguette.
 
 You do not have coffee.
 
-You do not have a donut." > you
+You do not have a donut." > you.txt
 git add .
 git commit -m "You eat the baguette"
 
@@ -42,7 +48,7 @@ echo "You do not have a baguette.
 
 You have coffee.
 
-You do not have a donut." > you
+You do not have a donut." > you.txt
 git add .
 git commit -m "You buy some coffee"
 
@@ -50,7 +56,7 @@ echo "You do not have a baguette.
 
 You drank coffee.
 
-You do not have a donut." > you
+You do not have a donut." > you.txt
 git add .
 git commit -m "You drink the coffee"
 
@@ -59,7 +65,7 @@ echo "You do not have a baguette.
 
 You do not have coffee.
 
-You have a donut." > you
+You have a donut." > you.txt
 git add .
 git commit -m "You buy a donut"
 
@@ -67,7 +73,7 @@ echo "You do not have a baguette.
 
 You do not have coffee.
 
-You ate a donut." > you
+You ate a donut." > you.txt
 git add .
 git commit -m "You eat the donut"
 
@@ -77,7 +83,7 @@ git checkout --detach main
 [win]
 
 # Order all tree branches into one and move the main branch ref
-{ git show main:you | grep "You ate.*baguette"; } && { git show main:you | grep "You drank.*coffee"; } && { git show main:you | grep "You ate.*donut"; } && { test "$(git log main --oneline | wc -l)" -eq 7; }
+{ git show main:you.txt | grep "You ate.*baguette"; } && { git show main:you.txt | grep "You drank.*coffee"; } && { git show main:you.txt | grep "You ate.*donut"; } && { test "$(git log main --oneline | wc -l)" -eq 7; }
 
 [congrats]
 
