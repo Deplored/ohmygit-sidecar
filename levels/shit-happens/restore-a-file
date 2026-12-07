@@ -3,20 +3,20 @@ cards = checkout
 
 [description]
 
-Oops - you deleted the "essay" file, which you worked on all night!
+Oops - you deleted the "essay.txt" file, which you worked on all night!
 
 Luckily, Git is here to help! You can use `git checkout` to restore the file!
 
 [setup]
 
-echo important > essay
+echo important > essay.txt
 git add .
 git commit -m "Initial commit"
-echo "important content" > essay
+echo "important content" > essay.txt
 git commit -am "Improve essay"
-rm essay
+rm essay.txt
 
 [win]
 
 # Restore the essay to contain "important content"
-test "$(cat essay)" = "important content"
+test "$(cat essay.txt)" = "important content"

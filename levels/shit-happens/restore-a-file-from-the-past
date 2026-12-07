@@ -3,19 +3,23 @@ cards = checkout checkout-from commit
 
 [description]
 
-Here's a similar problem: you really liked the essay from the very first commit, and want to have it back! Well, checkout can also restore things from older commits, Here's how:
+Here's a similar problem: you really liked the essay from the very first commit, and want to have it back!
+Well, checkout can also restore things from older commits, Here's how:
 
     git checkout [commit] [file]
 
+For graphical UI users: find the file in given commit. There should be a context menu option to reset
+the file to this revision.
+
 [setup]
 
-echo "good version" > essay
+echo "good version" > essay.txt
 git add .
 git commit -m "Initial commit"
-echo "bad version" > essay
+echo "bad version" > essay.txt
 git commit -am "\"Improve\" essay"
 
 [win]
 
 # Get the first version of your essay, and make a new commit with it.
-test "$(git show main:essay)" = "good version"
+test "$(git show main:essay.txt)" = "good version"
