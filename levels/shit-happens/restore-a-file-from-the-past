@@ -8,8 +8,8 @@ Well, checkout can also restore things from older commits, Here's how:
 
     git checkout [commit] [file]
 
-For graphical UI users: find the file in given commit. There should be a context menu option to reset
-the file to this revision.
+For graphical UI users: find the file in given commit. There should be a context menu option to checkout
+this revision of the file or to reset the file to this revision.
 
 [setup]
 
