@@ -3,7 +3,11 @@ cards = revert push
 
 [description]
 
-We were talking about how to undo a commit, and fix it. This only helps when you haven't already pushed it to a remote. When that has happened, and you want to undo the effects of the commit completely, your best option is `git revert`
+We were talking about how to undo a commit, and fix it.
+This only helps when you haven't already pushed it to a remote.
+When that has happened, and you want to undo the effects of the commit completely, your best option is `git revert`
+
+In graphical interfaces it's usually available after right-clicking the commit in the graph view.
 
 [setup]
 
@@ -13,7 +17,7 @@ echo "this is fine
 
 ?
 
-?" > text
+?" > text.txt
 git add .
 git commit -m fine
 echo "this is fine
@@ -22,7 +26,7 @@ this is also fine
 
 ?
 
-?" > text
+?" > text.txt
 git commit -am "also fine"
 echo "this is fine
 
@@ -30,7 +34,7 @@ this is also fine
 
 this is very bad
 
-?" > text
+?" > text.txt
 git commit -am "very bad"
 echo "this is fine
 
@@ -38,7 +42,7 @@ this is also fine
 
 this is very bad
 
-this is fine again" > text
+this is fine again" > text.txt
 git commit -am "fine again"
 
 git push team main
@@ -49,6 +53,6 @@ git branch -u team/main main
 [win team]
 
 # The team's main branch no longer contains the bad thing.
-! { git show main:text | grep -q "very bad"; }
+! { git show main:text.txt | grep -q "very bad"; }
 # And the history has not been modified.
-git show main^:text | grep -q "very bad"
+git show main^:text.txt | grep -q "very bad"

@@ -11,6 +11,10 @@ There's a convenient command that shows you all the places your HEAD did point t
 
     git reflog
 
+For graphical UI users: unfortunately this functionality is usually missing from git wrappers.
+However there is usually some way to open a terminal (or console) window (or pane) by using some button.
+There you can execute any git command and once you're done, close that window.
+
 [setup]
 
 for i in {1..10}; do
