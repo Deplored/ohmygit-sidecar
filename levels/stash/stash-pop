@@ -8,26 +8,19 @@ When you stashed your changes and you want to apply them back to your current wo
 This will remove the changes from the stash stack. If you also want to keep the changes on the stash stack, use
     git stash apply
 
----
-tipp1
----
-tipp2
----
-tipp3
-
 [setup]
 
-echo "Apple Pie:" > recipe
+echo "Apple Pie:" > recipe.txt
 
 git add .
 git commit -m "creating a recipe"
 
-echo "- 4 Apples" >> recipe
+echo "- 4 Apples" >> recipe.txt
 
 git add .
 git commit -m "Adding ingredients"
 
-echo "- 500g Flour" >> recipe
+echo "- 500g Flour" >> recipe.txt
 
 git stash push
 git checkout main

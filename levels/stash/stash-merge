@@ -9,30 +9,24 @@ Pop the changes from the stash with
     git stash pop
 and resolve the merge conflict. Commit the resolved changes and clear the stash stack afterwards.
 
----
-tipp1
----
-tipp2
----
-tipp3
 
 [setup]
 
-echo "Apple Pie:" > recipe
+echo "Apple Pie:" > recipe.txt
 
 git add .
 git commit -m "creating a recipe"
 
-echo "- 4 Apples" >> recipe
+echo "- 4 Apples" >> recipe.txt
 
 git add .
 git commit -m "Adding ingredients"
 
-echo "- 500g Flour" >> recipe
+echo "- 500g Flour" >> recipe.txt
 
 git stash push
 
-echo "- Pinch of Salt" >> recipe
+echo "- Pinch of Salt" >> recipe.txt
 
 git checkout main
 git add recipe
