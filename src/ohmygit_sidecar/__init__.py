@@ -1,6 +1,6 @@
 from bui import components
 
-from ohmygit_sidecar import debug, levels, tools, ui_menu
+from ohmygit_sidecar import debug, levels, stats, tools, ui_menu
 from ohmygit_sidecar.ui_level import LevelUI
 from ohmygit_sidecar.ui_tools import ToolsUI
 
@@ -24,6 +24,7 @@ def main() -> None:
     level_ui = LevelUI(tools_ui.launcher, show_menu)
 
     def on_level_select(level: levels.Level):
+        stats.level_opened(chapter_name=level.chapter_name)
         level.load()
         level_ui.load(level)
         tools_ui.load(level)

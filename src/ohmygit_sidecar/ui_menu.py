@@ -53,9 +53,13 @@ def _level_row(
 
 def chapter_panel(
     chapter: levels.Chapter, on_select=Callable[[levels.Level], None]
-) -> components.Panel:
+) -> components.Component:
+    rows = [_level_row(level, on_select) for level in chapter.levels]
+    if chapter.name == "sandbox":
+        return components.Box(components.Label(chapter.name, bold=True), *rows)
+
     return components.Panel(
         chapter.name,
-        *[_level_row(level, on_select) for level in chapter.levels],
-        collapsed=True,
+        *rows,
+        collapsed=chapter.name != stats.last_chapter,
     )
