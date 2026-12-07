@@ -20,6 +20,7 @@ OPS: dict[str, Card] = {
     "merge-abort": Card("git merge --abort", "Abort the current merge attempt, and reconstruct the previous state."),
     "rebase": Card("git rebase [commit]", "Put the events in your current timeline on top of the specified one."),
     "pull": Card("git pull", "Get someone else's version of the current timeline, and try to merge it into yours."),
+    "pull-rebase": Card("git pull --rebase", "Get someone else's version of the current timeline, but instead of merging it, rebase your changes on top of theirs."),
     "fetch": Card("git fetch [remote]", "Get a someone else's version of the current timeline."),
     "push": Card("git push", "Give the current timeline to someone else."),
     "rebase-interactive": Card("git rebase -i [commit]", "Make changes to the events in your current timeline, back to the commit you drag this to."),
