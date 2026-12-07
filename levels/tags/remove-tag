@@ -6,36 +6,29 @@ cards = checkout commit-auto merge reset-hard
 You added way too many tags? No prob! Delete them with
 
     git tag -d <tag-name>
-    
-Remove all tags in this repo!
 
----
-tipp1
----
-tipp2
----
-tipp3
+Remove all tags in this repo!
 
 [setup]
 
-echo "event 1" > feature-list
+echo "event 1" > feature-list.txt
 
 git add .
 git commit -m "Adding feature 1"
 
-echo "event 2" >> feature-list
+echo "event 2" >> feature-list.txt
 
 git add .
 git commit -m "Adding feature 2"
 
-echo "event 3" >> feature-list
+echo "event 3" >> feature-list.txt
 
 git add .
 git commit -m "Adding feature 3"
 
 git tag v1 HEAD~2
 git tag v2 HEAD~1
-git tag v3 
+git tag v3
 
 git checkout --detach main
 

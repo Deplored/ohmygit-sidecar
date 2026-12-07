@@ -7,32 +7,25 @@ Some of your commits may be special commits. Maybe you reached a milestone or a 
 
 You can mark these commits with a special flag called 'tag'.
 
-Write 
+Write
 
-    git tag <tag-name> 
-    
+    git tag <tag-name>
+
 to tag your commit.
-
----
-tipp1
----
-tipp2
----
-tipp3
 
 [setup]
 
-echo "event 1" > feature-list
+echo "event 1" > feature-list.txt
 
 git add .
 git commit -m "Adding feature 1"
 
-echo "event 2" >> feature-list
+echo "event 2" >> feature-list.txt
 
 git add .
 git commit -m "Adding feature 2"
 
-echo "event 3" >> feature-list
+echo "event 3" >> feature-list.txt
 
 git add .
 git commit -m "Adding feature 3"

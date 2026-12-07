@@ -7,29 +7,22 @@ But what happens if you forgot to tag your current commit?
 No Prob! You can also tag older commits via
 
     git tag <tag-name> <commit-hash>
-    
-Tag the commit "Adding feature 2" with the name "v1"!
 
----
-tipp1
----
-tipp2
----
-tipp3
+Tag the commit "Adding feature 2" with the name "v1"!
 
 [setup]
 
-echo "event 1" > feature-list
+echo "event 1" > feature-list.txt
 
 git add .
 git commit -m "Adding feature 1"
 
-echo "event 2" >> feature-list
+echo "event 2" >> feature-list.txt
 
 git add .
 git commit -m "Adding feature 2"
 
-echo "event 3" >> feature-list
+echo "event 3" >> feature-list.txt
 
 git add .
 git commit -m "Adding feature 3"
@@ -39,7 +32,7 @@ git checkout --detach main
 [win]
 
 # Did you create a new tag?
-test "$(git show v1 -s --format=%h)" = "$(git show HEAD~1 -s --format=%h)"
+test "$(git rev-parse v1^{})" = "$(git rev-parse HEAD~1)"
 
 [actions]
 
