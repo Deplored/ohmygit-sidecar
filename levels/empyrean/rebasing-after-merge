@@ -1,5 +1,5 @@
 title = Rebasing after a merge
-cards = rebase push
+cards = rebase pull-rebase push
 
 [description]
 
@@ -15,11 +15,11 @@ What you want to do:
 
 [setup]
 
-echo "beginning" > beginning
+echo "beginning" > beginning.txt
 git add .
 git commit -m beginning
 
-echo "a change from remote" > a_change_from_remote
+echo "a change from remote" > a_change_from_remote.txt
 git add .
 git commit -m "a change from remote"
 
@@ -28,14 +28,14 @@ git branch -u origin/main main
 
 git reset --hard HEAD~1
 
-echo "first change from you" > first_change_from_you
+echo "first change from you" > first_change_from_you.txt
 git add .
 git commit -m "first change from you"
 
 git checkout main
 git merge --no-edit origin/main
 
-echo "second change from you" > second_change_from_you
+echo "second change from you" > second_change_from_you.txt
 git add .
 git commit -m "second change from you"
 
