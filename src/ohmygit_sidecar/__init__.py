@@ -1,6 +1,6 @@
 from bui import components
 
-from ohmygit_sidecar import debug, levels, stats, tools, ui_menu
+from ohmygit_sidecar import bash, debug, levels, stats, tools, ui_menu
 from ohmygit_sidecar.ui_level import LevelUI
 from ohmygit_sidecar.ui_tools import ToolsUI
 
@@ -11,6 +11,11 @@ def main() -> None:
         "Oh My Git! Sidecar",
         (960, 640),
     )
+    if not bash.bash_executable:
+        app.add("Bash not found. Please install it and restart this application.")
+        app.run()
+        return
+
     tools_ui = ToolsUI()
     menu = components.Column(
         components.Column(components.Panel("Tools", tools_ui.editor, collapsed=len(tools.data) > 0)),

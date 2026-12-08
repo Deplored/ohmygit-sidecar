@@ -6,6 +6,12 @@ logger = logging.getLogger(__name__)
 
 launch_via_shell = platform.system() == "Windows"
 
+def available(executable: str):
+    try:
+        return evaluate(["where", executable])
+    except FileNotFoundError:
+        return evaluate(["which", executable])
+
 def evaluate(command: list[str], cwd: str = ".", env: dict[str,str]|None = None) -> bool:
     try:
         run(command, cwd, env)

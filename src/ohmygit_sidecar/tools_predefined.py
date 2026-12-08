@@ -15,10 +15,7 @@ class PredefinedTool:
     def discover(self) -> bool:
         if not self.discoverable_executable:
             return False
-        try:
-            return ipc.evaluate(["where", self.discoverable_executable])
-        except FileNotFoundError:
-            return ipc.evaluate(["which", self.discoverable_executable])
+        return ipc.available(self.discoverable_executable)
 
 @dataclass
 class HardcodedPathPredefinedTool(PredefinedTool):
@@ -36,11 +33,12 @@ all = [
 if platform.system() == "Windows":
     local_appdata = Path.home().joinpath("AppData").joinpath("Local")
     sourcetree_path = str(local_appdata.joinpath("SourceTree").joinpath("SourceTree.exe"))
+    gitbash_path = r"C:\Program Files\Git\git-bash.exe"
 
     all += [
         PredefinedTool("cmd", "start", "cmd"),
         PredefinedTool("PowerShell", "start", "powershell"),
-        PredefinedTool("Git for Windows (bash)", "git-bash", "-i", "git-bash"),
+        HardcodedPathPredefinedTool("Git for Windows (git-bash)", gitbash_path, "-i", gitbash_path),
         HardcodedPathPredefinedTool("SourceTree", sourcetree_path, f"-f {consts.PROJECT_PATH_TEMPLATE}", sourcetree_path)
     ]
 

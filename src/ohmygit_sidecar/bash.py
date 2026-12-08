@@ -1,11 +1,25 @@
 import os
+import platform
 from pathlib import Path
 
 from ohmygit_sidecar import ipc
 
+bash_executable = "bash"
+
+if platform.system() == "Windows":
+    bash_exe = "bash.exe"
+    if not ipc.evaluate(["where", bash_executable]):
+        bash_executable = ""
+        for root, _, files in os.walk(r'C:\Program Files\Git'):
+            if bash_exe in files:
+                bash_executable = os.path.join(root, bash_exe)
+                break
+elif not ipc.available(bash_executable):
+    bash_executable = ""
+
 
 def _get_bash_command(instruction: str) -> list[str]:
-    return ["bash", "-c", instruction]
+    return [bash_executable, "-c", instruction]
 
 class Bash:
     def __init__(self, path: Path, gitconfig: Path):
