@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 from bui import components
 
-from ohmygit_sidecar import consts, ipc, levels, tools, tools_predefined
+from ohmygit_sidecar import bash, consts, ipc, levels, tools, tools_predefined
 
 
 @dataclass
@@ -13,11 +13,17 @@ class ToolDisplay:
 class ToolsUI:
     def __init__(self):
         self._save_changes_button = components.Button("Save changes", on_click=self._save, enabled=False)
+        self.on_bash_changed = lambda: None
 
         def button(p: tools_predefined.PredefinedTool):
             return components.Button(p.name, on_click=lambda: self._create_tool(p.name, p.path, p.arguments))
 
+        def set_bash_executable(path: str):
+            bash.set_bash_executable(path)
+            self.on_bash_changed()
+
         self.editor = components.Column(
+            components.TextField(label="Bash executable", value=bash.bash_executable, on_change=set_bash_executable),
             components.Row(
                 components.Popover(
                     "Add new",
@@ -27,7 +33,7 @@ class ToolsUI:
                 ),
                 components.Button("Autodiscover", on_click=self._autodiscover),
                 self._save_changes_button,
-            ),
+            )
         )
         self.launcher = components.Row()
         self._displays = {}

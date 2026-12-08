@@ -11,16 +11,27 @@ def main() -> None:
         "Oh My Git! Sidecar",
         (960, 640),
     )
-    if not bash.bash_executable:
-        app.add("Bash not found. Please install it and restart this application.")
-        app.run()
-        return
 
     tools_ui = ToolsUI()
+    bash_not_found_warning = components.Label("Bash not found. Please install it or specify the path in Tools. Restart this application afterwards.")
+    levels_container = components.Column()
     menu = components.Column(
         components.Column(components.Panel("Tools", tools_ui.editor, collapsed=len(tools.data) > 0)),
         components.Spacer(),
+        levels_container
     )
+
+    def refresh_bash():
+        valid = bool(bash.bash_executable)
+        levels_container.visible = valid
+        bash_not_found_warning.visible = not valid
+
+    refresh_bash()
+    tools_ui.on_bash_changed = refresh_bash
+
+    app.add(bash_not_found_warning)
+
+    app.add(menu)
 
     def show_menu(level: levels.Level):
         ui_menu.refresh(level)
@@ -36,8 +47,9 @@ def main() -> None:
         menu.visible = False
 
     for chapter in levels.chapters:
-        menu.add(ui_menu.chapter_panel(chapter, on_level_select))
+        levels_container.add(ui_menu.chapter_panel(chapter, on_level_select))
 
-    app.add(menu)
     app.add(level_ui.ui)
+
+    app.add()
     app.run()
