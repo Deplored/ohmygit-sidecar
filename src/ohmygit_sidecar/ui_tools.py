@@ -24,6 +24,7 @@ class ToolsUI:
                     "Add new",
                     *[button(p) for p in tools_predefined.all],
                     components.TextField("custom", "", on_change=self._create_tool),
+                    components.Label("GitHub Desktop doesn't support automatic launching.\nCopy path or open folder and add it to GitHub Desktop manually.")
                 ),
                 components.Button("Autodiscover", on_click=self._autodiscover),
                 self._save_changes_button,
