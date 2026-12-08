@@ -1,8 +1,9 @@
+import string
 from dataclasses import dataclass
 
 from bui import components
 
-from ohmygit_sidecar import ipc, levels, tools, tools_predefined
+from ohmygit_sidecar import consts, ipc, levels, tools, tools_predefined
 
 
 @dataclass
@@ -91,5 +92,12 @@ class ToolsUI:
         self._mark_dirty()
 
     def _launch(self, tool: tools.Tool):
-        spec = [tool.path] + tool.argument.split()
-        ipc.launch(spec, cwd=str(self._level.main_repo.path))
+        project_path = str(self._level.main_repo.path)
+
+        def expand(part: str) -> str:
+            if part == consts.PROJECT_PATH_TEMPLATE:
+                return project_path
+            return part
+
+        spec = [tool.path] + [expand(part) for part in tool.argument.split()]
+        ipc.launch(spec, cwd=project_path)

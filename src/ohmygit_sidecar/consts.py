@@ -25,3 +25,5 @@ git config advice.detachedHead false
 git config receive.denyCurrentBranch ignore
 git config commit.gpgsign false
 git config pull.rebase false"""
+
+PROJECT_PATH_TEMPLATE = "$projectpath"
