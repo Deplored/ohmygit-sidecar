@@ -27,18 +27,21 @@ class HardcodedPathPredefinedTool(PredefinedTool):
 
 
 all = [
-    PredefinedTool("cmd", "start", "cmd"),
     PredefinedTool("Emacs", "emacs", "--chdir .", "emacs"),
-    PredefinedTool("Git for Windows (bash)", "git-bash", "-i", "git-bash"),
-    PredefinedTool("PowerShell", "start", "powershell"),
     PredefinedTool("Rio", "rio", "", "rio"),
     PredefinedTool("SourceGit", "sourcegit", ".", "sourcegit"),
+    PredefinedTool("Visual Studio Code", "code", ".", "code")
 ]
-if platform.system() == "Windows":
-    sourcetree_path = str(Path.home().joinpath("AppData").joinpath("Local").joinpath("SourceTree").joinpath("SourceTree.exe"))
-    all.append(HardcodedPathPredefinedTool("SourceTree", sourcetree_path, f"-f {consts.PROJECT_PATH_TEMPLATE}", sourcetree_path))
 
-all += [
-    PredefinedTool("Visual Studio Code", "code", ".", "code"),
-    PredefinedTool("Zed", "zeditor", "--classic .", "zeditor")
-]
+if platform.system() == "Windows":
+    local_appdata = Path.home().joinpath("AppData").joinpath("Local")
+    sourcetree_path = str(local_appdata.joinpath("SourceTree").joinpath("SourceTree.exe"))
+
+    all += [
+        PredefinedTool("cmd", "start", "cmd"),
+        PredefinedTool("PowerShell", "start", "powershell"),
+        PredefinedTool("Git for Windows (bash)", "git-bash", "-i", "git-bash"),
+        HardcodedPathPredefinedTool("SourceTree", sourcetree_path, f"-f {consts.PROJECT_PATH_TEMPLATE}", sourcetree_path)
+    ]
+
+all.sort(key=lambda t: t.name.lower())
