@@ -10,12 +10,11 @@ def validate_bash_executable():
     global bash_executable
     if (not ipc.available(bash_executable)) and (not Path(bash_executable).exists()):
         if platform.system() == "Windows":
-            bash_executable = "bash.exe"
             if not ipc.evaluate(["where", bash_executable]):
-                for root, _, files in os.walk(r'C:\Program Files\Git'):
-                    if bash_executable in files:
-                        bash_executable = os.path.join(root, bash_executable)
-                        break
+                program_files_path = Path(r"C:\Program Files\Git\bin\bash.exe")
+                if program_files_path.exists():
+                    bash_executable = str(program_files_path)
+                    return
         bash_executable = ""
 
 validate_bash_executable()
