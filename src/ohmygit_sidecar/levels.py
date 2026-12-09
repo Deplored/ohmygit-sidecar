@@ -1,5 +1,6 @@
 import logging
 from pathlib import Path
+from subprocess import CalledProcessError
 
 from ohmygit_sidecar import consts, saves
 from ohmygit_sidecar.bash import Bash
@@ -67,7 +68,10 @@ class LevelRepo:
             self._bash.run(self.setup)
 
     def perform_actions(self):
-        self._bash.run(self.actions)
+        try:
+            self._bash.run(self.actions)
+        except CalledProcessError:
+            pass
 
     def run_git_init(self):
         self._bash.run("git init\ngit symbolic-ref HEAD refs/heads/main")
